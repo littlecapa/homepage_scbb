@@ -43,10 +43,33 @@ LINKS = {
     'https://scbb.de/termine/': '/termine/',
     'https://scbb.de/turniere/termine/': '/termine/',
     'https://scbb.de/turniere/vereinsmeisterschaft/': '/turniere/vereinsmeisterschaft/',
-    'https://scbb.de/turniere/vereinspokalturnier/': '/turniere/',
-    'https://scbb.de/turniere/bayernpokal/': '/turniere/',
+    'https://scbb.de/turniere/vereinspokalturnier/': '/turniere/vereinspokalturnier/',
+    'https://scbb.de/turniere/bayernpokal/': '/turniere/bayernpokal/',
     'https://scbb.de/jugendschach/': '/jugend/',
+    'https://scbb.de/termin/': '/termine/',
+    # Seiten der alten Website ohne Gegenstück -> Turnierübersicht
+    'https://scbb.de/turniere/sommerturnier/': '/turniere/',
+    'https://scbb.de/turniere/bonner-schnellschachturniere/': '/turniere/',
+    'https://scbb.de/schach-online/1-online-schachturnierserie/': '/turniere/',
+    'https://scbb.de/ausschreibungen/': '/turniere/',
+    'https://scbb.de/ausschreibung/': '/turniere/',
+    'https://scbb.de/bkv/': '/turniere/',
 }
+_SLUGS = None
+
+
+def beitrags_slugs():
+    """Slugs aller Beiträge auf scbb.de (Links darauf bleiben als relative Links gültig)."""
+    global _SLUGS
+    if _SLUGS is None:
+        _SLUGS, seite = set(), 1
+        while True:
+            teil = json.loads(hole(f'{API}/posts?per_page=100&page={seite}&_fields=slug'))
+            _SLUGS |= {x['slug'] for x in teil}
+            if len(teil) < 100:
+                break
+            seite += 1
+    return _SLUGS
 
 
 def hole(url):
@@ -77,12 +100,14 @@ def bildblock(name, alt, caption):
 
 def link(href):
     """Alte interne Links umbiegen, Links auf andere Beiträge relativ machen."""
-    for alt, neu in LINKS.items():
-        if href.rstrip('/') + '/' == alt:
-            return neu, False
-    m = re.match(r'https?://(?:www\.)?scbb\.de/([^/?#]+)/?$', href)
-    if m:
+    norm = re.sub(r'^https?://(?:www\.)?scbb\.de', 'https://scbb.de', href).rstrip('/').lower() + '/'
+    if norm in LINKS:
+        return LINKS[norm], False
+    m = re.match(r'https://scbb\.de/([^/?#]+)/$', norm)
+    if m and m.group(1) in beitrags_slugs():
         return f'/{m.group(1)}/', False  # Beitrag (gleicher Slug wie auf scbb.de)
+    if norm.startswith('https://scbb.de/') and not href.startswith('{{'):
+        print(f'  Link auf alte Seite ohne Ziel: {href}')
     return href, href.startswith('http')
 
 
@@ -199,6 +224,13 @@ def bloecke(el, ordner):
 def umwandeln(c, ordner):
     c = c.replace('<!--more-->', '')
     soup = BeautifulSoup(c, 'html.parser')
+    # verlinkte Dokumente (PDF) der alten Seite mitnehmen; Migration 007 ersetzt {{datei:…}} durch die neue Adresse
+    for a in soup.find_all('a'):
+        h = a.get('href', '')
+        if re.match(r'https?://(?:www\.)?scbb\.de/.*wp-content/uploads/.*\.(pdf|docx?|xlsx?)$', h, re.I):
+            name = h.rsplit('/', 1)[1]
+            (ordner / name).write_bytes(hole(h))
+            a['href'] = '{{datei:' + name + '}}'
     # verlinkte Bilder: Link auf das Bild selbst entfernen
     for a in soup.find_all('a'):
         if a.find('img') and re.search(r'\.(jpe?g|png|gif)$', a.get('href', ''), re.I):

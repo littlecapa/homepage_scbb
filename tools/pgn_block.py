@@ -18,9 +18,37 @@ ALT = re.compile(
 )
 
 
+def klammern(pgn):
+    """Überzählige „)“ außerhalb von Kommentaren und Kopfzeilen entfernen (alte Seite: „Unexpected end of variation“)."""
+    aus, tiefe, modus = [], 0, None  # modus: '{' Kommentar, '[' Kopfzeile, '"' Wert in der Kopfzeile
+    for ch in pgn:
+        if modus == '{':
+            modus = None if ch == '}' else modus
+        elif modus == '"':
+            modus = '[' if ch == '"' else modus
+        elif modus == '[':
+            modus = '"' if ch == '"' else None if ch == ']' else modus
+        elif ch in '{[':
+            modus = ch
+        elif ch == '(':
+            tiefe += 1
+        elif ch == ')':
+            if tiefe == 0:
+                continue
+            tiefe -= 1
+        aus.append(ch)
+    return ''.join(aus)
+
+
+def pgn_bereinigen(pgn):
+    pgn = pgn.replace('\xa0', ' ')  # geschütztes Leerzeichen: „Unrecognized character“
+    pgn = re.sub(r'(\d+)\.\s*\.\.(?!\.)', r'\1...', pgn)  # „25. .. Te5“ (alte Seite) ist kein gültiges PGN -> „25... Te5“
+    return klammern(pgn)
+
+
 def rpb_block(pgn):
     """PGN-Text -> selbstschließender Block; Attribut-JSON wie WordPress es serialisiert (ohne --, <, >, &, ")."""
-    pgn = re.sub(r'(\d+)\.\s*\.\.(?!\.)', r'\1...', pgn)  # „25. .. Te5“ (alte Seite) ist kein gültiges PGN -> „25... Te5“
+    pgn = pgn_bereinigen(pgn)
     attrs = json.dumps({'pgn': pgn.strip() + '\n'}, ensure_ascii=False)
     for zeichen, ersatz in (('\\"', '\\u0022'), ('--', '\\u002d\\u002d'), ('<', '\\u003c'), ('>', '\\u003e'), ('&', '\\u0026')):
         attrs = attrs.replace(zeichen, ersatz)

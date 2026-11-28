@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Migration: Beiträge der alten Website scbb.de (ab 30.07.2026) importieren.
-# Daten: content/news/archiv/<datum>-<slug>/ (meta.json, inhalt.html, Fotos), erzeugt mit tools/alt-news-export.py,
+# Migration: Beiträge der alten Website scbb.de importieren (alle Exporte unter content/news/archiv/).
+# Daten: content/news/archiv/<datum>-<slug>/ (meta.json, inhalt.html, Fotos, verlinkte PDFs), erzeugt mit tools/alt-news-export.py,
 # von deploy.sh nach ~/scbb-content übertragen.
 # - Kategorie „Uncategorized“ wird zu „Allgemein“, neue Kategorie „Turniere“ (+ „Mannschaften“ aus Migration 006)
 # - Slugs wie auf scbb.de -> alte Beitrags-Adressen bleiben nach dem Domain-Umzug gültig
@@ -75,6 +75,16 @@ foreach ( glob( "$basis/*/meta.json" ) as $datei ) {
 		if ( preg_match( '/<img src="' . preg_quote( $url, '/' ) . '" alt="([^"]*)"/', $inhalt, $m ) ) {
 			update_post_meta( $att, '_wp_attachment_image_alt', html_entity_decode( $m[1] ) );
 		}
+	}
+	// Dokumente (PDF usw.), im Text als {{datei:<name>}}
+	foreach ( glob( "$dir/*.{pdf,PDF,doc,docx,xls,xlsx}", GLOB_BRACE ) as $dok ) {
+		$tmp = wp_tempnam( basename( $dok ) );
+		copy( $dok, $tmp );
+		$att = media_handle_sideload( array( 'name' => basename( $dok ), 'tmp_name' => $tmp ), $id );
+		if ( is_wp_error( $att ) ) {
+			WP_CLI::error( $att->get_error_message() );
+		}
+		$inhalt = str_replace( '{{datei:' . basename( $dok ) . '}}', wp_get_attachment_url( $att ), $inhalt );
 	}
 	wp_update_post( array( 'ID' => $id, 'post_content' => wp_slash( $inhalt ) ) ); // wp_slash: sonst entfernt WordPress die Backslashes im PGN-JSON
 	if ( ! empty( $meta['beitragsbild'] ) && isset( $bilder[ $meta['beitragsbild'] ] ) ) {

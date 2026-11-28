@@ -164,6 +164,13 @@ sync_content "$SCHNELL_ID" turniere-schnellschach.html
 # Vereinsschnellschachmeisterschaft (/turniere/vereinsschnellschachmeisterschaft/, von scbb.de übernommen) mit Archiv
 VSSM_ID=$(ensure_page vereinsschnellschachmeisterschaft "Vereinsschnellschachmeisterschaft" "$TURNIERE_ID" publish)
 sync_content "$VSSM_ID" turniere-vereinsschnellschachmeisterschaft.html
+# Vereinspokal, Bayernpokal (Slugs wie auf scbb.de), Schänzchen-Turnier: Headlines per Schlagwort (Migration 013)
+VPOKAL_ID=$(ensure_page vereinspokalturnier "Vereinspokal" "$TURNIERE_ID" publish)
+BPOKAL_ID=$(ensure_page bayernpokal "Bayernpokal" "$TURNIERE_ID" publish)
+SCHAENZCHEN_ID=$(ensure_page schaenzchen-turnier "Schänzchen-Turnier" "$TURNIERE_ID" publish)
+sync_content "$VPOKAL_ID" turniere-vereinspokal.html
+sync_content "$BPOKAL_ID" turniere-bayernpokal.html
+sync_content "$SCHAENZCHEN_ID" turniere-schaenzchen.html
 # Archive (Vereinsmeisterschaft, Vereinsschnellschachmeisterschaft): je Saison/Jahr content/<ordner>/<slug>.html,
 # Seitentitel aus der Kopfzeile „<!-- Titel: … -->“, Elternseite = Hauptseite des Turniers
 archiv_seiten() {  # archiv_seiten <ordner> <eltern-id>

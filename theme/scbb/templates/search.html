@@ -1,0 +1,47 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)">
+	<!-- wp:group {"className":"scbb-news__kopf","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group scbb-news__kopf">
+	<!-- wp:query-title {"type":"search","level":1,"showSearchTerm":true} /-->
+	<!-- wp:search {"label":"News durchsuchen","showLabel":false,"placeholder":"News durchsuchen …","buttonText":"Suchen","query":{"post_type":"post"},"className":"scbb-suche"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"scbb-news"} -->
+	<div class="wp-block-query scbb-news">
+		<!-- wp:post-template -->
+			<!-- wp:group {"className":"scbb-news__eintrag","layout":{"type":"default"}} -->
+			<div class="wp-block-group scbb-news__eintrag">
+				<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"medium","className":"scbb-news__bild"} /-->
+				<!-- wp:group {"className":"scbb-news__text","layout":{"type":"default"}} -->
+				<div class="wp-block-group scbb-news__text">
+					<!-- wp:post-date {"format":"j. F Y","className":"scbb-news__datum"} /-->
+					<!-- wp:post-title {"level":2,"isLink":true,"className":"scbb-news__titel"} /-->
+					<!-- wp:post-excerpt {"moreText":"Weiterlesen","excerptLength":40} /-->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+			<!-- wp:query-pagination-previous {"label":"Neuere Beiträge"} /-->
+			<!-- wp:query-pagination-next {"label":"Ältere Beiträge"} /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>Keine Beiträge gefunden. Versucht einen anderen Suchbegriff.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+	<!-- wp:paragraph {"className":"scbb-zurueck"} -->
+	<p class="scbb-zurueck"><a href="/news/">← Alle News</a></p>
+	<!-- /wp:paragraph -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

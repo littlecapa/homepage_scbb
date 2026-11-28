@@ -2,9 +2,14 @@
 
 <!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
 <main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)">
+	<!-- wp:group {"className":"scbb-news__kopf","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group scbb-news__kopf">
 	<!-- wp:heading {"level":1} -->
 	<h1 class="wp-block-heading">News</h1>
 	<!-- /wp:heading -->
+	<!-- wp:search {"label":"News durchsuchen","showLabel":false,"placeholder":"News durchsuchen …","buttonText":"Suchen","query":{"post_type":"post"},"className":"scbb-suche"} /-->
+	</div>
+	<!-- /wp:group -->
 
 	<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"scbb-news"} -->
 	<div class="wp-block-query scbb-news">

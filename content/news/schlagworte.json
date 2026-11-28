@@ -1,0 +1,46 @@
+{
+  "_hinweis": "Schlagwörter für Turnierseiten: Migration 013 vergibt sie an die genannten Beiträge (Slug). Neue Beiträge im Dashboard einfach mit dem Schlagwort versehen.",
+  "bayernpokal": {
+    "name": "Bayernpokal",
+    "beitraege": [
+      "vorankuendigung-bayernpokal",
+      "ankuendigung-bayernpokal",
+      "ozapft-is",
+      "godesberger-siege-beim-bayernpokal-2018",
+      "last-second-win-fuer-jens-dehmel-beim-bayernpokal-2019",
+      "bayernpokal-einst-und-jetzt",
+      "klaus-rybarczyk-gewinnt-den-bayernpokal-2024"
+    ]
+  },
+  "vereinspokal": {
+    "name": "Vereinspokal",
+    "beitraege": [
+      "vereinspokal-2016-boris-moroz-erster-finalist",
+      "test",
+      "matthias-koch-und-boris-moroz-im-pokalfinale",
+      "boris-moroz-ist-der-sieger-im-vereinspokal-2017",
+      "vereinspokal-bislang-ohne-grosse-ueberraschungen",
+      "vereinspokal-iljazi-nimmt-revanche",
+      "erfolgreiches-debuet-fuer-marc-tonack",
+      "erfolgreiches-comeback-fuer-holger-hanke",
+      "osman-muslumov-folgt-oliver-albrecht-ins-finale-des-vereinspokals",
+      "osman-muslumov-gewinnt-den-vereinspokal-2019",
+      "vereinspokal-werner-ehlers-mit-kraftakt-im-viertelfinale",
+      "vereinspokal-vier-entschiedene-partien-im-viertelfinale",
+      "matthias-koch-und-alexander-gaul-stehen-im-finale-des-vereinspokal",
+      "alexander-gaul-ist-vereinspokalsieger-2023",
+      "vereinspokal-detlev-trimborn-1-halbfinalist",
+      "vereinspokal-2024-alexander-gaul-erster-finalist",
+      "finale-des-vereinspokals-2024-in-den-januar-verlegt",
+      "alexander-gaul-gewinnt-den-vereinspokal-2024",
+      "konrad-siehoff-gewinnt-den-vereinspokal-2025"
+    ]
+  },
+  "schaenzchen-turnier": {
+    "name": "Schänzchen-Turnier",
+    "beitraege": [
+      "vorschau-schaenzchen-schnellschachturnier",
+      "schaenzchenturnier-mikhail-zaitsev-verteidigt-titel"
+    ]
+  }
+}

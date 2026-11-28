@@ -56,3 +56,48 @@ add_action(
 		add_editor_style( 'style.css' );
 	}
 );
+
+// Suche: neueste Beiträge zuerst (WordPress sortiert sonst nach Relevanz)
+add_action(
+	'pre_get_posts',
+	function ( $query ) {
+		if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+			$query->set( 'orderby', 'date' );
+			$query->set( 'order', 'DESC' );
+		}
+	}
+);
+
+/**
+ * Headlines aller Beiträge mit einem Schlagwort, neueste zuerst (Turnierseiten Bayernpokal, Vereinspokal, …).
+ * Einbinden in content/*.html: <!-- wp:shortcode -->[scbb_news schlagwort="vereinspokal"]<!-- /wp:shortcode -->
+ */
+add_shortcode(
+	'scbb_news',
+	function ( $atts ) {
+		$atts  = shortcode_atts( array( 'schlagwort' => '' ), $atts );
+		$posts = get_posts(
+			array(
+				'post_type'   => 'post',
+				'numberposts' => -1,
+				'tag'         => sanitize_title( $atts['schlagwort'] ),
+				'orderby'     => 'date',
+				'order'       => 'DESC',
+			)
+		);
+		if ( ! $posts ) {
+			return '<p>Noch keine Beiträge.</p>';
+		}
+		$html = '<ul class="scbb-headlines">';
+		foreach ( $posts as $p ) {
+			$html .= sprintf(
+				'<li><time datetime="%s">%s</time> <a href="%s">%s</a></li>',
+				esc_attr( get_the_date( 'c', $p ) ),
+				esc_html( get_the_date( 'd.m.Y', $p ) ),
+				esc_url( get_permalink( $p ) ),
+				esc_html( get_the_title( $p ) )
+			);
+		}
+		return $html . '</ul>';
+	}
+);

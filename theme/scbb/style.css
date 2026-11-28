@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.12
+Version: 0.9.14
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -728,7 +728,63 @@ a.scbb-pfeil:hover {
 	}
 }
 
+/* ---------- Headlines (Turnierseiten, Shortcode scbb_news) ---------- */
+.scbb-headlines {
+	list-style: none;
+	padding: 0;
+	margin: 0.5em 0 1.5em;
+}
+.scbb-headlines li {
+	display: grid;
+	grid-template-columns: 6.5em 1fr;
+	gap: 10px;
+	padding: 6px 0;
+	border-bottom: 1px solid rgba(65, 105, 225, 0.2);
+}
+.scbb-headlines time {
+	color: #666;
+	font-size: 0.85rem;
+	padding-top: 0.15em;
+	font-variant-numeric: tabular-nums;
+}
+
 /* ---------- News-Übersicht ---------- */
+/* Kopf: Überschrift links, Suchfeld rechts (auf dem Handy darunter) */
+.scbb-news__kopf {
+	gap: 8px 16px;
+	margin-bottom: 8px;
+}
+.scbb-news__kopf h1 {
+	margin: 0;
+}
+.scbb-suche {
+	flex: 0 1 320px;
+	margin: 0;
+}
+.scbb-suche .wp-block-search__input {
+	font-size: 0.95rem;
+	padding: 6px 10px;
+	border: 1px solid rgba(65, 105, 225, 0.4);
+	border-radius: 4px;
+}
+.scbb-suche .wp-block-search__button {
+	font-size: 0.95rem;
+	padding: 6px 14px;
+	margin-left: 6px;
+	background: #4169e1;
+	color: #fff;
+	border: 0;
+	border-radius: 4px;
+}
+.scbb-suche .wp-block-search__button:hover {
+	background: #2a4cc4;
+}
+@media (max-width: 500px) {
+	.scbb-suche {
+		flex-basis: 100%;
+	}
+}
+
 .scbb-news__eintrag {
 	padding: 10px 0 14px;
 	border-bottom: 1px solid rgba(65, 105, 225, 0.2);
