@@ -76,7 +76,7 @@ foreach ( glob( "$basis/*/meta.json" ) as $datei ) {
 			update_post_meta( $att, '_wp_attachment_image_alt', html_entity_decode( $m[1] ) );
 		}
 	}
-	wp_update_post( array( 'ID' => $id, 'post_content' => $inhalt ) );
+	wp_update_post( array( 'ID' => $id, 'post_content' => wp_slash( $inhalt ) ) ); // wp_slash: sonst entfernt WordPress die Backslashes im PGN-JSON
 	if ( ! empty( $meta['beitragsbild'] ) && isset( $bilder[ $meta['beitragsbild'] ] ) ) {
 		set_post_thumbnail( $id, $bilder[ $meta['beitragsbild'] ] );
 	}

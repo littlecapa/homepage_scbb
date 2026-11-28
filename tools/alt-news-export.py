@@ -11,30 +11,41 @@ Import auf dem Server: migrations/007-news-archiv-scbb.sh (überspringt vorhande
 import html
 import io
 import json
+import os
 import re
 import sys
 import subprocess
 from pathlib import Path
 
+from bs4 import BeautifulSoup, Comment, NavigableString
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pgn_block import rpb_block  # noqa: E402
 
 API = 'https://scbb.de/wp-json/wp/v2'
-ZIEL = Path(__file__).resolve().parent.parent / 'content' / 'news' / 'archiv'
+ZIEL = Path(os.environ.get('SCBB_ARCHIV') or Path(__file__).resolve().parent.parent / 'content' / 'news' / 'archiv')
 
 # Alte Kategorien -> neue (Mannschaften / Turniere / Allgemein). „Top-News“ entfällt.
 KATEGORIEN = {6: 'mannschaften', 7: 'turniere', 12: 'turniere', 22: 'turniere', 10: 'turniere',
-              15: 'turniere', 8: 'turniere', 11: 'turniere', 1: 'allgemein'}
-# Beitragsbilder, die NICHT übernommen werden: altes Logo, Vereinslogo, fremdes Bild (Lizenz unklar)
-BILD_AUSLASSEN = {12, 5787, 100}
+              15: 'turniere', 8: 'turniere', 11: 'turniere', 9: 'turniere', 1: 'allgemein', 13: 'allgemein', 23: 'allgemein'}
+# Beitragsbilder, die NICHT übernommen werden: altes Logo, Vereinslogo, fremdes Bild (Lizenz unklar),
+# 777 (Platzhalter, über die API nicht abrufbar)
+BILD_AUSLASSEN = {12, 5787, 100, 777}
+# Bilder im Text, die NICHT übernommen werden (Dateiname). Die Scans in den Beiträgen „Ehemalige Mitglieder in der
+# Schachliteratur“ (sonst_*, oehlenschlaeger_*) werden auf Wunsch von Roger übernommen (Quellenangaben im Beitrag).
+DATEI_AUSLASSEN = set()
 # Alte interne Links -> neue Seiten
 LINKS = {
     'https://scbb.de/turniere/blitzturnierserie/': '/turniere/blitzturniere/',
     'https://scbb.de/turniere/schnellturnierserie/': '/turniere/schnellschachturniere/',
     'https://scbb.de/turniere/vereinsschnellschachmeisterschaft/': '/turniere/vereinsschnellschachmeisterschaft/',
     'https://scbb.de/termine/': '/termine/',
+    'https://scbb.de/turniere/termine/': '/termine/',
+    'https://scbb.de/turniere/vereinsmeisterschaft/': '/turniere/vereinsmeisterschaft/',
+    'https://scbb.de/turniere/vereinspokalturnier/': '/turniere/',
+    'https://scbb.de/turniere/bayernpokal/': '/turniere/',
+    'https://scbb.de/jugendschach/': '/jugend/',
 }
 
 
@@ -64,37 +75,135 @@ def bildblock(name, alt, caption):
             f'<!-- /wp:image -->\n\n')
 
 
-def umwandeln(c, ordner):
-    out = ''
-    c = c.replace('<p><!--more--></p>', '').replace('<!--more-->', '')
-    # PGN-Viewer der alten Seite (Plugin embed-chessboard) -> nachspielbarer Block des Plugins RPB Chessboard
-    def pgn(m):
-        return '\x00' + rpb_block(html.unescape(m.group(1))) + '\n\n\x00'
-    c = re.sub(r"<div class='chessboard-wrapper'>.*?<textarea[^>]*>(.*?)</textarea>.*?</iframe></div>", pgn, c, flags=re.S)
-    # Bilder mit Bildunterschrift
-    def bild(m):
-        b = m.group(0)
-        src = re.search(r'src="([^"]+)"', b).group(1)
-        cap = re.search(r'wp-caption-text">(.*?)</p>', b, re.S)
-        name = foto(src, ordner)
-        capt = cap.group(1).strip() if cap else ''
-        return '\x00' + bildblock(name, html.unescape(re.sub('<[^>]+>', '', capt)) or 'Foto', capt) + '\x00'
-    c = re.sub(r'<div id="attachment_\d+"[^>]*>.*?</div>', bild, c, flags=re.S)
-    c = re.sub(r'<p>\s*(<img[^>]+>)\s*</p>', lambda m: bild(m), c)
-    for teil in c.split('\x00'):
-        if teil.startswith('<!-- wp:'):
-            out += teil
+def link(href):
+    """Alte interne Links umbiegen, Links auf andere Beiträge relativ machen."""
+    for alt, neu in LINKS.items():
+        if href.rstrip('/') + '/' == alt:
+            return neu, False
+    m = re.match(r'https?://(?:www\.)?scbb\.de/([^/?#]+)/?$', href)
+    if m:
+        return f'/{m.group(1)}/', False  # Beitrag (gleicher Slug wie auf scbb.de)
+    return href, href.startswith('http')
+
+
+INLINE = {'a', 'strong', 'b', 'em', 'i', 'u', 'br', 'sub', 'sup'}
+BLOCK = {'p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'ul', 'ol', 'figure', 'blockquote', 'pre', 'section'}
+
+
+def inline(el):
+    """Inhalt eines Absatzes bereinigen: nur einfache Auszeichnung, keine Stile, Links umbiegen."""
+    for t in el.find_all(True):
+        if t.name not in INLINE:
+            t.unwrap()
             continue
-        for p in re.findall(r'<p>(.*?)</p>', teil, re.S):
-            p = p.replace('<br />\n', '<br>').replace('<br />', '<br>').strip()
-            if not p or p == '&nbsp;':
+        if t.name == 'a':
+            href, extern = link(t.get('href', ''))
+            t.attrs = {'href': href}
+            if extern:
+                t.attrs.update({'target': '_blank', 'rel': 'noopener'})
+        else:
+            t.attrs = {}
+    for t in el.find_all(['strong', 'b', 'em', 'i', 'u']):
+        if not t.get_text(strip=True) and not t.find('br'):
+            t.unwrap()
+    text = el.decode_contents().replace('<br/>', '<br>').replace('\xa0', ' ')
+    text = re.sub(r'\s*\n\s*', ' ', text)
+    text = re.sub(r'(<br>\s*)+$', '', re.sub(r'^(\s*<br>)+', '', text.strip()))
+    return text.strip()
+
+
+def tabelle(tab):
+    """Alte Tabelle (Ergebnisse, Ranglisten) -> Tabellen-Block, ohne Farben und Stile."""
+    zeilen = []
+    for tr in tab.find_all('tr'):
+        for b in tr.find_all(['strong', 'b']):  # alte Tabellen sind durchgehend fett
+            b.unwrap()
+        zellen = [(z.name, inline(z), int(z.get('colspan', 1))) for z in tr.find_all(['td', 'th'])]
+        if zellen:
+            zeilen.append(zellen)
+    titel = ''
+    if zeilen and len(zeilen[0]) == 1 and zeilen[0][0][2] > 1:  # Titelzeile über die ganze Breite
+        titel = zeilen.pop(0)[0][1]
+    kopf = zeilen.pop(0) if zeilen and all(n == 'th' for n, *_ in zeilen[0]) else None
+    def zeile(z, tag):
+        return '<tr>' + ''.join(f'<{tag}{f" colspan={chr(34)}{c}{chr(34)}" if c > 1 else ""}>{t}</{tag}>' for _, t, c in z) + '</tr>'
+    thead = f'<thead>{zeile(kopf, "th")}</thead>' if kopf else ''
+    tbody = ''.join(zeile(z, 'td') for z in zeilen)
+    cap = f'<figcaption class="wp-element-caption">{titel}</figcaption>' if titel else ''
+    return ('<!-- wp:table {"hasFixedLayout":false,"className":"scbb-tabelle"} -->\n'
+            f'<figure class="wp-block-table scbb-tabelle"><table>{thead}<tbody>{tbody}</tbody></table>{cap}</figure>\n'
+            '<!-- /wp:table -->\n\n')
+
+
+def bild_aus(img, ordner, caption=''):
+    src = img.get('src', '')
+    if not src or int(img.get('width') or 999) < 60:  # Symbole (z. B. 25 px) weglassen
+        return ''
+    if re.sub(r'(-\d+x\d+)?\.\w+$', '.jpg', src.rsplit('/', 1)[1]) in DATEI_AUSLASSEN:
+        return ''
+    name = foto(src, ordner)
+    alt = html.unescape(img.get('alt') or re.sub('<[^>]+>', '', caption) or 'Foto')
+    return bildblock(name, alt, caption)
+
+
+def bloecke(el, ordner):
+    out = ''
+    for k in list(el.children):
+        if isinstance(k, NavigableString):
+            if isinstance(k, Comment):
                 continue
-            for alt, neu in LINKS.items():
-                p = p.replace(f'href="{alt}"', f'href="{neu}"')
-            # externe Links in neuem Tab
-            p = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', p)
-            out += absatz(p)
-    return out.rstrip() + '\n'
+            t = str(k).strip()
+            if t:
+                out += absatz(html.escape(t, quote=False))
+            continue
+        cls = ' '.join(k.get('class', []))
+        if k.name == 'div' and 'chessboard-wrapper' in cls:
+            ta = k.find('textarea')
+            if ta:
+                out += rpb_block(ta.get_text()) + '\n\n'
+            continue
+        if (k.name == 'div' and (k.get('id') or '').startswith('attachment_')) or k.name == 'figure' and k.find('img'):
+            cap = k.find(class_=re.compile('caption-text')) or k.find('figcaption')
+            out += bild_aus(k.find('img'), ordner, inline(cap) if cap else '')
+            continue
+        if k.name == 'table':
+            out += tabelle(k)
+            continue
+        if k.name in ('ul', 'ol'):
+            punkte = ''.join(f'<!-- wp:list-item -->\n<li>{inline(li)}</li>\n<!-- /wp:list-item -->\n' for li in k.find_all('li'))
+            attr = ' {"ordered":true}' if k.name == 'ol' else ''
+            out += f'<!-- wp:list{attr} -->\n<{k.name} class="wp-block-list">\n{punkte}</{k.name}>\n<!-- /wp:list -->\n\n'
+            continue
+        if k.name in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            t = inline(k)
+            if t:
+                lvl = 2 if k.name in ('h1', 'h2') else 3
+                attr = '' if lvl == 2 else ' {"level":3}'
+                out += f'<!-- wp:heading{attr} -->\n<h{lvl} class="wp-block-heading">{t}</h{lvl}>\n<!-- /wp:heading -->\n\n'
+            continue
+        if k.name in BLOCK and k.find(list(BLOCK)):  # Container -> Inhalt einzeln
+            out += bloecke(k, ordner)
+            continue
+        if k.name in BLOCK or k.name in INLINE or k.name in ('span', 'img', 'font'):
+            imgs = k.find_all('img') if k.name != 'img' else [k]
+            for img in imgs:
+                out += bild_aus(img, ordner)
+                img.decompose()
+            if k.name != 'img':
+                t = inline(k) if k.name in BLOCK else inline(BeautifulSoup(f'<p>{k}</p>', 'html.parser').p)
+                if BeautifulSoup(t, 'html.parser').get_text(strip=True):  # leere Absätze (nur <br>, Links ohne Text) weglassen
+                    out += absatz(t)
+    return out
+
+
+def umwandeln(c, ordner):
+    c = c.replace('<!--more-->', '')
+    soup = BeautifulSoup(c, 'html.parser')
+    # verlinkte Bilder: Link auf das Bild selbst entfernen
+    for a in soup.find_all('a'):
+        if a.find('img') and re.search(r'\.(jpe?g|png|gif)$', a.get('href', ''), re.I):
+            a.unwrap()
+    return bloecke(soup, ordner).rstrip() + '\n'
 
 
 # Alternativtexte für Beitragsbilder (Dateiname -> Text)
@@ -113,17 +222,26 @@ def meta_alt(p, name=''):
 def main():
     von = sys.argv[1]
     bis = sys.argv[2] if len(sys.argv) > 2 else '2100-01-01'
-    posts = json.loads(hole(f'{API}/posts?after={von}T00:00:00&before={bis}T23:59:59&per_page=100'
-                            '&_fields=id,date,slug,title,content,categories,featured_media'))
+    posts, seite = [], 1
+    while True:
+        teil = json.loads(hole(f'{API}/posts?after={von}T00:00:00&before={bis}T23:59:59&per_page=100&page={seite}'
+                               '&_fields=id,date,slug,title,content,categories,featured_media'))
+        posts += teil
+        if len(teil) < 100:
+            break
+        seite += 1
     for p in posts:
         ordner = ZIEL / f'{p["date"][:10]}-{p["slug"]}'
         ordner.mkdir(parents=True, exist_ok=True)
         inhalt = umwandeln(p['content']['rendered'], ordner)
         beitragsbild = None
         if p['featured_media'] and p['featured_media'] not in BILD_AUSLASSEN:
-            m = json.loads(hole(f'{API}/media/{p["featured_media"]}?_fields=source_url'))
-            beitragsbild = foto(m['source_url'], ordner)
-        elif '{{bild:' in inhalt:
+            try:
+                m = json.loads(hole(f'{API}/media/{p["featured_media"]}?_fields=source_url'))
+                beitragsbild = foto(m['source_url'], ordner)
+            except subprocess.CalledProcessError:
+                print(f'  Beitragsbild {p["featured_media"]} nicht abrufbar, ausgelassen')
+        if not beitragsbild and '{{bild:' in inhalt:
             beitragsbild = re.search(r'\{\{bild:([^}]+)\}\}', inhalt).group(1)
         if beitragsbild and f'{{{{bild:{beitragsbild}}}}}' not in inhalt:
             # Einzelansicht zeigt das Beitragsbild nicht -> nach dem ersten Absatz in den Text setzen
