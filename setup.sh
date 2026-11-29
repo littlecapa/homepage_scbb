@@ -137,6 +137,11 @@ for id in "$UEBER_ID" "$VORSTAND_ID"; do
   [ "$(wp post get "$id" --field=post_status)" = publish ] || wp post update "$id" --post_status=publish
 done
 
+# Kontakt (Inhalt von scbb.de/kontakt, 2026-11-29). Die IONOS-Onboarding-Seite „kontakt“ (Entwurf) wird überschrieben und veröffentlicht.
+KONTAKT_ID=$(ensure_page kontakt "Kontakt" 0 publish)
+sync_content "$KONTAKT_ID" kontakt.html
+[ "$(wp post get "$KONTAKT_ID" --field=post_status)" = publish ] || wp post update "$KONTAKT_ID" --post_status=publish
+
 # Jugendseiten (Inhalt von littlecapa.com/jugendschach übernommen, 2026-11-26). Beim Anlegen direkt veröffentlicht.
 JUGEND_ID=$(ensure_page jugend "Schachjugend" 0 publish)
 TRAINING_ID=$(ensure_page training "Jugendschachtraining" "$JUGEND_ID" publish)

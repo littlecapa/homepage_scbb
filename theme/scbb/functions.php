@@ -51,6 +51,10 @@ add_action(
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-karussell' ) ) {
 			wp_enqueue_script( 'scbb-karussell', get_theme_file_uri( 'assets/js/karussell.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
 		}
+		// Verdeckte Angaben (Klasse scbb-verdeckt, z. B. Anschrift auf der Kontaktseite): nur dort entschlüsseln
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-verdeckt' ) ) {
+			wp_enqueue_script( 'scbb-verdeckt', get_theme_file_uri( 'assets/js/verdeckt.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+		}
 	}
 );
 
