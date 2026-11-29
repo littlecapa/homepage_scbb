@@ -126,11 +126,13 @@ VORSTAND_ID=$(ensure_page vorstand "Vorstand" "$UEBER_ID")
 SATZUNG_ID=$(ensure_page satzung "Satzung" "$UEBER_ID" publish)
 DSO_ID=$(ensure_page datenschutzordnung "Datenschutzordnung" "$UEBER_ID" publish)
 SCHUTZ_ID=$(ensure_page schutzkonzept "Schutzkonzept" "$UEBER_ID" publish)  # Kinder-/Jugendschutz, Version 1.0 vom 09.07.2026
+EP_ID=$(ensure_page en-passant "En passant" "$UEBER_ID" publish)      # Vereinszeitung, PDFs per Migration 015
 sync_content "$UEBER_ID" ueber.html          # Inhalt von scbb.de/verein (2026-11-27)
 sync_content "$VORSTAND_ID" vorstand.html
 sync_content "$SATZUNG_ID" satzung.html
 sync_content "$DSO_ID" datenschutzordnung.html
 sync_content "$SCHUTZ_ID" schutzkonzept.html
+sync_content "$EP_ID" en-passant.html
 # Über uns + Vorstand wurden als Entwurf angelegt; seit 2026-11-27 mit Inhalt -> veröffentlichen.
 [ "$(wp post get "$UEBER_ID" --field=post_title)" = "Über uns" ] || wp post update "$UEBER_ID" --post_title="Über uns"  # hieß früher „Über“
 for id in "$UEBER_ID" "$VORSTAND_ID"; do
