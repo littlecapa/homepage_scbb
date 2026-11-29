@@ -47,6 +47,10 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'scbb', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+		// Foto-Karussell (Galerie mit Klasse scbb-karussell): Pfeil-Knöpfe nur laden, wo es eines gibt
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-karussell' ) ) {
+			wp_enqueue_script( 'scbb-karussell', get_theme_file_uri( 'assets/js/karussell.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+		}
 	}
 );
 
