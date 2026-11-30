@@ -144,6 +144,13 @@ KONTAKT_ID=$(ensure_page kontakt "Kontakt" 0 publish)
 sync_content "$KONTAKT_ID" kontakt.html
 [ "$(wp post get "$KONTAKT_ID" --field=post_status)" = publish ] || wp post update "$KONTAKT_ID" --post_status=publish
 
+# Detailseiten der Kacheln „Aktuelles“ auf der Startseite (patterns/aktuelles.php). Seiten statt Beiträge,
+# damit sie weder in den News noch im Fotoband erscheinen. Nicht im Menü.
+NEU_ID=$(ensure_page neue-website "Unsere neue Website" 0 publish)
+sync_content "$NEU_ID" neue-website.html
+WM_ID=$(ensure_page schach-wm-2026 "Schach-WM 2026: Gukesh – Sindarov" 0 publish)
+sync_content "$WM_ID" schach-wm-2026.html
+
 # Jugendseiten (Inhalt von littlecapa.com/jugendschach übernommen, 2026-11-26). Beim Anlegen direkt veröffentlicht.
 JUGEND_ID=$(ensure_page jugend "Schachjugend" 0 publish)
 TRAINING_ID=$(ensure_page training "Jugendschachtraining" "$JUGEND_ID" publish)
