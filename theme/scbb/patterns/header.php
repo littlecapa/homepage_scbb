@@ -11,12 +11,33 @@
 $scbb_logo = get_stylesheet_directory_uri() . '/assets/logo.png';
 $scbb_d    = scbb_daten();
 
-// Menüpunkte: Beschriftung => Pfad. Seiten, die es noch nicht gibt, führen vorerst ins Leere.
+// Menüpunkte: Beschriftung => Pfad, oder => array( Pfad, array( Unterpunkt => Pfad, … ) ) für ein Untermenü. Seiten, die es noch nicht gibt, führen vorerst ins Leere.
 $scbb_menu = array(
 	'Startseite'   => '/',
 	'News'         => '/news/',
-	'Turniere'     => '/turniere/',
-	'Mannschaften' => '/mannschaften/',
+	'Turniere'     => array(
+		'/turniere/',
+		array(
+			'Blitzturniere'                     => '/turniere/blitzturniere/',
+			'Schnellschachturniere'             => '/turniere/schnellschachturniere/',
+			'Vereinsmeisterschaft'              => '/turniere/vereinsmeisterschaft/',
+			'Vereinsschnellschachmeisterschaft' => '/turniere/vereinsschnellschachmeisterschaft/',
+			'Vereinspokal'                      => '/turniere/vereinspokalturnier/',
+			'Bayernpokal'                       => '/turniere/bayernpokal/',
+			'Schänzchen-Turnier'                => '/turniere/schaenzchen-turnier/',
+		),
+	),
+	'Mannschaften' => array(
+		'/mannschaften/',
+		array( // Untermenü (geht beim Überfahren auf)
+			'1. Mannschaft' => '/mannschaften/1-mannschaft/',
+			'2. Mannschaft' => '/mannschaften/2-mannschaft/',
+			'3. Mannschaft' => '/mannschaften/3-mannschaft/',
+			'4. Mannschaft' => '/mannschaften/4-mannschaft/',
+			'5. Mannschaft' => '/mannschaften/5-mannschaft/',
+			'U16'           => '/mannschaften/u16/',
+		),
+	),
 	'Jugend'       => '/jugend/',
 	'Termine'      => '/termine/',
 	'Über uns'     => '/ueber/',
@@ -44,7 +65,15 @@ $scbb_menu = array(
 	<div class="wp-block-group scbb-header__nav">
 		<!-- wp:navigation {"className":"scbb-nav","overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"left","flexWrap":"wrap"}} -->
 		<?php foreach ( $scbb_menu as $scbb_label => $scbb_path ) : ?>
+			<?php if ( is_array( $scbb_path ) ) : ?>
+		<!-- wp:navigation-submenu <?php echo wp_json_encode( array( 'label' => $scbb_label, 'url' => home_url( $scbb_path[0] ), 'kind' => 'custom', 'isTopLevelItem' => true ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?> -->
+				<?php foreach ( $scbb_path[1] as $scbb_sub_label => $scbb_sub_path ) : ?>
+		<!-- wp:navigation-link <?php echo wp_json_encode( array( 'label' => $scbb_sub_label, 'url' => home_url( $scbb_sub_path ), 'kind' => 'custom' ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?> /-->
+				<?php endforeach; ?>
+		<!-- /wp:navigation-submenu -->
+			<?php else : ?>
 		<!-- wp:navigation-link <?php echo wp_json_encode( array( 'label' => $scbb_label, 'url' => home_url( $scbb_path ), 'kind' => 'custom', 'isTopLevelLink' => true ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?> /-->
+			<?php endif; ?>
 		<?php endforeach; ?>
 		<!-- /wp:navigation -->
 

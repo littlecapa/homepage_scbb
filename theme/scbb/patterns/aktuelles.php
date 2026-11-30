@@ -17,7 +17,7 @@ $scbb_aktuelles = array(
 		'titel'    => 'Willkommen auf unserer neuen Website',
 		'text'     => 'Alle News seit 2015, Partien zum Nachspielen, Termine, Turnierergebnisse und unsere Vereinszeitung – jetzt übersichtlich und auch auf dem Handy.',
 		'ziel'     => '/neue-website/',
-		'link'     => 'Was ist neu?',
+		'link'     => 'Weiterlesen',
 	),
 	array(
 		'bild'     => 'wm-2026-partie-5.jpg',

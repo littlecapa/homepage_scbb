@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.20
+Version: 0.9.22
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -176,8 +176,8 @@ Text Domain: scbb
 }
 
 .scbb-abend__titel span {
-	color: var(--wp--preset--color--scbb-blau);
-	font-weight: 600;
+	color: inherit; /* „jeden Dienstag“ wie „Vereinsabend“ (Wunsch Roger) */
+	font-weight: inherit;
 }
 
 .scbb-abend__naechster {
@@ -1333,3 +1333,41 @@ b {
 	}
 }
 
+
+/* ---------- Menüleiste: Untermenü (z. B. Mannschaften → 1.–5. Mannschaft) ---------- */
+.scbb-nav .wp-block-navigation__submenu-icon {
+	color: #fff;
+	margin-left: -10px;
+	margin-right: 10px;
+}
+.scbb-nav .wp-block-navigation-item.has-child > .wp-block-navigation-item__content {
+	padding-right: 8px;
+}
+.scbb-nav .wp-block-navigation__submenu-container {
+	min-width: 200px !important;
+	width: max-content !important; /* lange Namen wie „Vereinsschnellschachmeisterschaft“ in einer Zeile */
+	padding: 4px 0 !important;
+	border: none !important;
+	background: var(--wp--preset--color--scbb-blau-dunkel) !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.scbb-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 9px 16px;
+	letter-spacing: 0.03em;
+	text-transform: none;
+	font-size: 0.95rem;
+}
+.scbb-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
+.scbb-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus {
+	background: var(--wp--preset--color--scbb-blau);
+}
+/* Handy-Menü: Untermenü eingerückt, ohne eigenen Hintergrund */
+.scbb-nav .is-menu-open .wp-block-navigation__submenu-container {
+	padding: 0 0 4px 16px !important;
+	background: transparent !important;
+	box-shadow: none;
+}
+.scbb-nav .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 6px 0;
+	font-size: 1rem;
+}
