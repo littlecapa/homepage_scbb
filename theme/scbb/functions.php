@@ -43,6 +43,16 @@ function scbb_icon_herz( $size = 18 ) {
 	);
 }
 
+/**
+ * Brief-Symbol für E-Mail-Links.
+ */
+function scbb_icon_mail( $size = 18 ) {
+	return sprintf(
+		'<svg class="scbb-icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+		(int) $size
+	);
+}
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
