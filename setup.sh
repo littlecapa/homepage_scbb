@@ -144,6 +144,10 @@ KONTAKT_ID=$(ensure_page kontakt "Kontakt" 0 publish)
 sync_content "$KONTAKT_ID" kontakt.html
 [ "$(wp post get "$KONTAKT_ID" --field=post_status)" = publish ] || wp post update "$KONTAKT_ID" --post_status=publish
 
+# Online (Lichess-Team), Menüpunkt „Online“
+ONLINE_ID=$(ensure_page online "Online" 0 publish)
+sync_content "$ONLINE_ID" online.html
+
 # Detailseiten der Kacheln „Aktuelles“ auf der Startseite (patterns/aktuelles.php). Seiten statt Beiträge,
 # damit sie weder in den News noch im Fotoband erscheinen. Nicht im Menü.
 NEU_ID=$(ensure_page neue-website "Unsere neue Website" 0 publish)

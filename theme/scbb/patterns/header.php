@@ -41,6 +41,7 @@ $scbb_menu = array(
 	),
 	'Jugend'       => '/jugend/',
 	'Termine'      => '/termine/',
+	'Online'       => '/online/',
 	'Über uns'     => '/ueber/',
 	'Kontakt'      => '/kontakt/',
 );
