@@ -185,6 +185,9 @@ SCHAENZCHEN_ID=$(ensure_page schaenzchen-turnier "Schänzchen-Turnier" "$TURNIER
 sync_content "$VPOKAL_ID" turniere-vereinspokal.html
 sync_content "$BPOKAL_ID" turniere-bayernpokal.html
 sync_content "$SCHAENZCHEN_ID" turniere-schaenzchen.html
+# Bezirks- & Verbandsturniere (/turniere/bezirks-und-verbandsturniere/), je Turnier eine Unterseite aus content/bezirksturniere/
+BEZIRK_ID=$(ensure_page bezirks-und-verbandsturniere "Bezirks- & Verbandsturniere" "$TURNIERE_ID" publish)
+sync_content "$BEZIRK_ID" turniere-bezirk.html
 # Archive (Vereinsmeisterschaft, Vereinsschnellschachmeisterschaft): je Saison/Jahr content/<ordner>/<slug>.html,
 # Seitentitel aus der Kopfzeile „<!-- Titel: … -->“, Elternseite = Hauptseite des Turniers
 archiv_seiten() {  # archiv_seiten <ordner> <eltern-id>
@@ -202,6 +205,7 @@ archiv_seiten vereinsschnellschachmeisterschaft "$VSSM_ID"
 # Monatsturniere: je Monat content/blitzturniere/blitzturnier-JJJJ-MM.html usw. (erzeugt mit tools/swiss_kreuz.py)
 archiv_seiten blitzturniere "$BLITZ_ID"
 archiv_seiten schnellschachturniere "$SCHNELL_ID"
+archiv_seiten bezirksturniere "$BEZIRK_ID"
 sync_content "$MANNSCHAFTEN_ID" mannschaften.html
 # Unterseiten Mannschaften: /mannschaften/1-mannschaft/ … /5-mannschaft/ (Slugs wie auf scbb.de), /u16/, /u20/
 for n in 1 2 3 4 5; do
