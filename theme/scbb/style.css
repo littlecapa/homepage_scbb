@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.24
+Version: 0.9.25
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -1385,4 +1385,17 @@ b {
 .scbb-nav .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
 	padding: 6px 0;
 	font-size: 1rem;
+}
+
+/* Zeile mit Logo links (z. B. Lichess auf /online/) */
+.scbb-logo-zeile {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.scbb-logo-zeile img {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	display: block;
 }
