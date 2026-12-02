@@ -20,6 +20,7 @@ NAMEN = {
     'Neese,Hans-Joachi': 'FM Neese,Hans-Joachim',
     'Neese,Hans-Joachim': 'FM Neese,Hans-Joachim',
     'Köhler,Kurt Albre': 'Köhler,Kurt Albrecht,Dr.',
+    'Köhler,Kurt Albrecht,Dr': 'Köhler,Kurt Albrecht,Dr.',
     'Zarevakilabadi,Ka': 'Zarevakilabadi,Kazem',
     'Ghalandarian,Dan': 'Ghalandarian,Daniel',
     'Ghalandarian,Dany': 'Ghalandarian,Daniel',  # scbb.de Oktober „Dany“, November „Daniel“
