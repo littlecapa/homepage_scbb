@@ -70,6 +70,11 @@ PLUGINS_KEEP=(
   # Neues Plugin nur mit Begründung als Kommentar (Grundsatz seit 2026-11-26: so wenige wie möglich).
   rpb-chessboard  # 2026-11-27: Partien nachspielbar (PGN-Viewer); Editor-Block „Schachpartie“ für News. Gepflegt, ohne externe Dienste.
 )
+# Besucherstatistik Statify: vorbereitet, aber AUS, bis der Vorstand zugestimmt hat (Grundsatz: keine Analyse-Plugins
+# ohne Beschluss). Nach dem Beschluss STATISTIK=1 setzen und Datenschutzerklärung ergänzen (Absatz liegt in Confluence).
+# Statify zählt Seitenaufrufe ohne Cookies und ohne IP-Adressen (je Aufruf nur Datum, Herkunftsseite, Zielseite).
+STATISTIK=0
+if [ "$STATISTIK" = 1 ]; then PLUGINS_KEEP+=(statify); fi
 for p in $(wp plugin list --status=active --field=name; wp plugin list --status=inactive --field=name); do
   case "$p" in ionos-*) continue ;; esac
   if [[ " ${PLUGINS_KEEP[*]-} " == *" $p "* ]]; then continue; fi
@@ -87,6 +92,13 @@ done
 wp option update rpbchessboard_navigationBoard scrollLeft
 wp option update rpbchessboard_nboSquareSize 40
 wp option update rpbchessboard_playSound 0
+if [ "$STATISTIK" = 1 ]; then
+  # Zählen per JavaScript (snippet 2 = ohne Nonce-Prüfung): IONOS liefert Seiten bis zu 1 Std. aus dem Cache, ohne
+  # JavaScript würden diese Aufrufe nicht gezählt, und eine Nonce wäre im Cache veraltet.
+  # Daten 365 Tage aufbewahren, im Dashboard 30 Tage und die 10 meistbesuchten Seiten zeigen; eingeloggte Benutzer zählen nicht.
+  wp option update statify --format=json \
+    '{"days":365,"days_show":30,"limit":10,"today":0,"snippet":2,"blacklist":0,"show_totals":1,"skip":{"logged_in":1}}'
+fi
 
 echo "== 4. Pflichtseiten"
 ensure_page() {  # ensure_page <slug> <titel> [eltern-id] [status beim Anlegen, Standard: draft]
