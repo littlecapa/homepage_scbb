@@ -1,9 +1,12 @@
 /* Voranmeldung zu Blitz- und Schnellschachturnieren.
    Container: <div class="scbb-anmeldung" data-art="blitz|schnellschach">Hinweis ohne JavaScript</div>
    Daten liegen in der Azure-App (REST-API, Adresse in functions.php → scbb_daten()['anmeldung_api']).
-   Spieler ändern oder melden sich ab mit ihrem Geburtsdatum (TT.MM.JJJJ) als Kennwort; es wird nie angezeigt. */
+   Spieler ändern oder melden sich ab mit ihrem Geburtsdatum (TT.MM.JJJJ) als Kennwort; es steht nie in der Liste.
+   Alle Felder sind Pflicht; Verein ist mit „SC Bonn Beuel“, Wertungszahl mit 1400 vorbelegt. */
 (function () {
 	var API = (window.scbbAnmeldung && window.scbbAnmeldung.api) || '';
+	var VEREIN = 'SC Bonn Beuel';  // Vorbelegung bei neuer Anmeldung
+	var WERTUNGSZAHL = '1400';     // Vorgabe ohne DWZ/Elo
 	var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 	var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
@@ -55,17 +58,20 @@
 		form.appendChild(el('h4', { text: neu ? 'Anmelden' : 'Anmeldung von ' + spieler.vorname + ' ' + spieler.name }));
 		form.appendChild(feld('vorname', 'Vorname', { required: 'required', maxlength: '60', autocomplete: 'given-name' }));
 		form.appendChild(feld('name', 'Name', { required: 'required', maxlength: '60', autocomplete: 'family-name' }));
-		form.appendChild(feld('verein', 'Verein', { maxlength: '100' }));
-		form.appendChild(feld('wertungszahl', 'Wertungszahl (DWZ/Elo)', { inputmode: 'numeric', maxlength: '4' }));
+		form.appendChild(feld('verein', 'Verein', { required: 'required', maxlength: '100', autocomplete: 'off' }));
+		form.appendChild(feld('wertungszahl', 'Wertungszahl (DWZ/Elo, sonst 1400)', {
+			required: 'required', inputmode: 'numeric', maxlength: '4', pattern: '[0-9]{3,4}', autocomplete: 'off'
+		}));
 		form.appendChild(feld('geburtsdatum', 'Geburtsdatum (TT.MM.JJJJ)', {
-			type: 'password', inputmode: 'decimal', maxlength: '10', required: 'required', autocomplete: 'off',
-			placeholder: 'TT.MM.JJJJ'
+			required: 'required', inputmode: 'decimal', maxlength: '10', autocomplete: 'off', placeholder: 'TT.MM.JJJJ'
 		}));
 		form.appendChild(el('p', { class: 'scbb-klein scbb-anmeldung__hinweis', text: neu
-			? 'Das Geburtsdatum ist dein Kennwort, um die Anmeldung später zu ändern oder zurückzuziehen. Es wird nicht angezeigt.'
+			? 'Das Geburtsdatum ist dein Kennwort, um die Anmeldung später zu ändern oder zurückzuziehen. Es erscheint nicht in der Teilnehmerliste.'
 			: 'Zum Ändern oder Abmelden bitte das Geburtsdatum eingeben, das du bei der Anmeldung angegeben hast.' }));
 		if (neu) {
-			var box = el('input', { type: 'checkbox', name: 'einverstanden', id: 'scbb-anm-ok-' + turnier.id });
+			form.elements.verein.value = VEREIN;
+			form.elements.wertungszahl.value = WERTUNGSZAHL;
+			var box = el('input', { type: 'checkbox', name: 'einverstanden', id: 'scbb-anm-ok-' + turnier.id, required: 'required' });
 			form.appendChild(el('p', { class: 'scbb-anmeldung__ok' }, [box, el('label', {
 				for: box.id, text: ' Ich bin einverstanden, dass Name, Verein und Wertungszahl in der Teilnehmerliste auf dieser Seite erscheinen.'
 			})]));
@@ -109,6 +115,17 @@
 
 		form.addEventListener('submit', function (ev) {
 			ev.preventDefault();
+			var leer = ['vorname', 'name', 'verein', 'wertungszahl', 'geburtsdatum'].filter(function (k) {
+				return !form.elements[k].value.trim();
+			});
+			if (leer.length) {  // alles Pflicht; genaue Prüfung macht die API
+				form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+				leer.forEach(function (k) { form.elements[k].setAttribute('aria-invalid', 'true'); });
+				meldung.textContent = 'Bitte alle Felder ausfüllen.';
+				meldung.hidden = false;
+				form.elements[leer[0]].focus();
+				return;
+			}
 			if (neu) senden('turniere/' + turnier.id + '/anmelden/', werte());
 			else senden('anmeldungen/' + spieler.id + '/aendern/', werte());
 		});
