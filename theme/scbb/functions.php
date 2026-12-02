@@ -70,7 +70,7 @@ add_action(
 		// Turnier-Voranmeldung (Container mit Klasse scbb-anmeldung, z. B. Blitz- und Schnellschachseite)
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-anmeldung' ) ) {
 			wp_enqueue_script( 'scbb-anmeldung', get_theme_file_uri( 'assets/js/anmeldung.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
-			wp_add_inline_script( 'scbb-anmeldung', 'window.scbbAnmeldung = ' . wp_json_encode( array( 'api' => scbb_daten()['anmeldung_api'] ) ) . ';', 'before' );
+			wp_add_inline_script( 'scbb-anmeldung', 'window.scbbAnmeldung = ' . wp_json_encode( array( 'api' => scbb_daten()['anmeldung_api'], 'email' => scbb_daten()['email'] ) ) . ';', 'before' );
 		}
 	}
 );

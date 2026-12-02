@@ -2,11 +2,13 @@
    Container: <div class="scbb-anmeldung" data-art="blitz|schnellschach">Hinweis ohne JavaScript</div>
    Daten liegen in der Azure-App (REST-API, Adresse in functions.php → scbb_daten()['anmeldung_api']).
    Spieler ändern oder melden sich ab mit ihrem Geburtsdatum (TT.MM.JJJJ) als Kennwort; es steht nie in der Liste.
-   Alle Felder sind Pflicht; Verein ist mit „SC Bonn Beuel“, Wertungszahl mit 1400 vorbelegt. */
+   Alle Felder sind Pflicht; Verein ist mit „SC Bonn Beuel“, Wertungszahl mit 1000 vorbelegt. */
 (function () {
 	var API = (window.scbbAnmeldung && window.scbbAnmeldung.api) || '';
+	var EMAIL = (window.scbbAnmeldung && window.scbbAnmeldung.email) || '';
+	var VOR_ORT = 'Anmeldung vor Ort von 19:30 bis 19:55 Uhr';
 	var VEREIN = 'SC Bonn Beuel';  // Vorbelegung bei neuer Anmeldung
-	var WERTUNGSZAHL = '1400';     // Vorgabe ohne DWZ/Elo
+	var WERTUNGSZAHL = '1000';     // Vorgabe ohne DWZ/Elo
 	var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 	var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
@@ -59,7 +61,7 @@
 		form.appendChild(feld('vorname', 'Vorname', { required: 'required', maxlength: '60', autocomplete: 'given-name' }));
 		form.appendChild(feld('name', 'Name', { required: 'required', maxlength: '60', autocomplete: 'family-name' }));
 		form.appendChild(feld('verein', 'Verein', { required: 'required', maxlength: '100', autocomplete: 'off' }));
-		form.appendChild(feld('wertungszahl', 'Wertungszahl (DWZ/Elo, sonst 1400)', {
+		form.appendChild(feld('wertungszahl', 'Wertungszahl (DWZ/Elo, sonst 1000)', {
 			required: 'required', inputmode: 'numeric', maxlength: '4', pattern: '[0-9]{3,4}', autocomplete: 'off'
 		}));
 		form.appendChild(feld('geburtsdatum', 'Geburtsdatum (TT.MM.JJJJ)', {
@@ -144,8 +146,8 @@
 		abschnitt.appendChild(el('h3', { text: datumText(turnier.datum) + ', ' + turnier.beginn + ' Uhr' }));
 		var n = turnier.teilnehmer.length;
 		abschnitt.appendChild(el('p', { class: 'scbb-klein', text: (turnier.offen
-			? 'Online-Anmeldung bis ' + schlussText(turnier.anmeldeschluss)
-			: 'Die Online-Anmeldung ist geschlossen – Anmeldung vor Ort ab 19:30 Uhr') +
+			? 'Online-Anmeldung bis ' + schlussText(turnier.anmeldeschluss) + '. ' + VOR_ORT + ' weiterhin möglich'
+			: 'Die Online-Anmeldung ist geschlossen – ' + VOR_ORT) +
 			' · ' + (n === 1 ? '1 Anmeldung' : n + ' Anmeldungen') }));
 		if (turnier.bemerkung) abschnitt.appendChild(el('p', { text: turnier.bemerkung }));
 		if (nachricht) abschnitt.appendChild(el('p', { class: 'scbb-anmeldung__erfolg', role: 'status', text: nachricht }));
@@ -187,6 +189,13 @@
 			abschnitt.appendChild(startZeile);
 		}
 		abschnitt.appendChild(formPlatz);
+		if (turnier.offen && EMAIL) {
+			abschnitt.appendChild(el('p', { class: 'scbb-klein scbb-anmeldung__hilfe' }, [
+				document.createTextNode('Sollte es Probleme mit dem Anmeldeformular geben, dann bitte eine kurze E-Mail an '),
+				el('a', { href: 'mailto:' + EMAIL, text: EMAIL }),
+				document.createTextNode('.')
+			]));
+		}
 	}
 
 	document.querySelectorAll('.scbb-anmeldung').forEach(function (box) {
@@ -207,7 +216,7 @@
 		}).catch(function () {
 			box.removeAttribute('aria-busy');
 			box.textContent = '';
-			box.appendChild(el('p', { text: 'Die Anmeldeliste kann gerade nicht geladen werden. Bitte später noch einmal versuchen oder einfach vor Ort ab 19:30 Uhr anmelden.' }));
+			box.appendChild(el('p', { text: 'Die Anmeldeliste kann gerade nicht geladen werden. Bitte später noch einmal versuchen oder einfach vor Ort von 19:30 bis 19:55 Uhr anmelden.' }));
 		});
 	});
 })();
