@@ -70,10 +70,11 @@ PLUGINS_KEEP=(
   # Neues Plugin nur mit Begründung als Kommentar (Grundsatz seit 2026-11-26: so wenige wie möglich).
   rpb-chessboard  # 2026-11-27: Partien nachspielbar (PGN-Viewer); Editor-Block „Schachpartie“ für News. Gepflegt, ohne externe Dienste.
 )
-# Besucherstatistik Statify: vorbereitet, aber AUS, bis der Vorstand zugestimmt hat (Grundsatz: keine Analyse-Plugins
-# ohne Beschluss). Nach dem Beschluss STATISTIK=1 setzen und Datenschutzerklärung ergänzen (Absatz liegt in Confluence).
+# Besucherstatistik Statify: seit 2026-12-02 TESTWEISE an (Wunsch Roger), damit der Vorstand echte Zahlen sieht;
+# Beschluss steht aus (Grundsatz: keine Analyse-Plugins ohne Beschluss). Bei Ablehnung STATISTIK=0 setzen und den
+# Absatz „Besucherstatistik“ aus content/datenschutz.html entfernen – setup.sh löscht das Plugin dann samt Daten.
 # Statify zählt Seitenaufrufe ohne Cookies und ohne IP-Adressen (je Aufruf nur Datum, Herkunftsseite, Zielseite).
-STATISTIK=0
+STATISTIK=1
 if [ "$STATISTIK" = 1 ]; then PLUGINS_KEEP+=(statify); fi
 for p in $(wp plugin list --status=active --field=name; wp plugin list --status=inactive --field=name); do
   case "$p" in ionos-*) continue ;; esac
