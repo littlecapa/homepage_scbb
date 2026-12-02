@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.25
+Version: 0.9.26
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -1398,4 +1398,121 @@ b {
 	width: 48px;
 	height: 48px;
 	display: block;
+}
+
+/* ---------- Turnier-Voranmeldung (assets/js/anmeldung.js) ---------- */
+.scbb-anmeldung__turnier {
+	margin-block: 0 var(--wp--preset--spacing--40);
+}
+.scbb-anmeldung__turnier h3 {
+	margin-block: 0 0.2em;
+	font-size: 1.15rem;
+}
+.scbb-anmeldung__turnier > p {
+	margin-block: 0 0.5em;
+}
+.scbb-anmeldung figure.scbb-tabelle {
+	margin-inline: 0;
+}
+/* 5 Spalten wie bei den Terminen – hier aber Name und Verein linksbündig, Knopf rechts */
+.scbb-anmeldung .scbb-tabelle table tbody tr :is(td, th):is(:nth-child(2), :nth-child(3)),
+.scbb-anmeldung .scbb-tabelle table thead tr th:is(:nth-child(2), :nth-child(3)) {
+	text-align: left;
+}
+.scbb-anmeldung .scbb-tabelle td:last-child {
+	text-align: right;
+}
+.scbb-anmeldung__knopf {
+	padding: 8px 18px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--wp--preset--color--scbb-blau);
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.scbb-anmeldung__knopf:hover {
+	background: var(--wp--preset--color--scbb-blau-dunkel);
+}
+.scbb-anmeldung__knopf--ab {
+	background: #b3261e;
+}
+.scbb-anmeldung__knopf--ab:hover {
+	background: #8c1d18;
+}
+.scbb-anmeldung__knopf--leise {
+	background: transparent;
+	color: var(--wp--preset--color--scbb-blau-dunkel);
+}
+.scbb-anmeldung__knopf--leise:hover {
+	background: var(--wp--preset--color--scbb-blau-hell);
+}
+.scbb-anmeldung__knopf:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+.scbb-anmeldung__aendern {
+	padding: 0 4px;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--scbb-blau-dunkel);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.scbb-anmeldung__form {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+	gap: 10px 20px;
+	padding: 18px 22px;
+	background: var(--wp--preset--color--scbb-blau-hell);
+	border-left: 6px solid var(--wp--preset--color--scbb-blau);
+	border-radius: 4px;
+}
+.scbb-anmeldung__form > * {
+	margin: 0;
+}
+.scbb-anmeldung__form h4,
+.scbb-anmeldung__hinweis,
+.scbb-anmeldung__ok,
+.scbb-anmeldung__meldung,
+.scbb-anmeldung__knoepfe {
+	grid-column: 1 / -1;
+}
+.scbb-anmeldung__form h4 {
+	font-size: 1.05rem;
+}
+.scbb-anmeldung__feld label {
+	display: block;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+.scbb-anmeldung__feld input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 7px 9px;
+	border: 1px solid #b9c6e6;
+	border-radius: 4px;
+	font: inherit;
+	background: #fff;
+}
+.scbb-anmeldung__feld input[aria-invalid] {
+	border-color: #b3261e;
+	outline: 2px solid #b3261e;
+}
+.scbb-anmeldung__knoepfe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.scbb-anmeldung__meldung {
+	color: #b3261e;
+	font-weight: 600;
+}
+.scbb-anmeldung__erfolg {
+	padding: 6px 10px;
+	background: #e6f4ea;
+	border-left: 4px solid #1e7e34;
+	border-radius: 4px;
 }

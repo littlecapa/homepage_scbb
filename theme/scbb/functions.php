@@ -20,6 +20,8 @@ function scbb_daten() {
 		'instagram'   => 'https://www.instagram.com/schachclub_bonn_beuel/',
 		'insta_name'  => '@schachclub_bonn_beuel',
 		'spenden'     => 'https://www.hiermitherz.de/project/unterstuetzung-der-schachjugend-des-sc-bonn-beuel-3c0610/',
+		// REST-API der Turnieranmeldung (Azure-App, Repo az_dj_lc_app, App turnieranmeldung)
+		'anmeldung_api' => 'https://littlecapa.com/turnieranmeldung/api/',
 	);
 }
 
@@ -64,6 +66,11 @@ add_action(
 		// Verdeckte Angaben (Klasse scbb-verdeckt, z. B. Anschrift auf der Kontaktseite): nur dort entschlüsseln
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-verdeckt' ) ) {
 			wp_enqueue_script( 'scbb-verdeckt', get_theme_file_uri( 'assets/js/verdeckt.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+		}
+		// Turnier-Voranmeldung (Container mit Klasse scbb-anmeldung, z. B. Blitz- und Schnellschachseite)
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-anmeldung' ) ) {
+			wp_enqueue_script( 'scbb-anmeldung', get_theme_file_uri( 'assets/js/anmeldung.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+			wp_add_inline_script( 'scbb-anmeldung', 'window.scbbAnmeldung = ' . wp_json_encode( array( 'api' => scbb_daten()['anmeldung_api'] ) ) . ';', 'before' );
 		}
 	}
 );
