@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.29
+Version: 0.9.32
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -565,6 +565,83 @@ a.scbb-pfeil:hover {
 .scbb-uhren a:hover,
 .scbb-uhren a:focus-visible {
 	background: var(--wp--preset--color--scbb-blau-dunkel);
+}
+
+/* Tabelle auf /uhreneinstellungen/: Spalte „Turnier“ schmal (Umbruch erlaubt) */
+.scbb-uhren-tabelle th:first-child,
+.scbb-uhren-tabelle td:first-child {
+	width: 26%;
+}
+
+.scbb-uhren-tabelle th + th,
+.scbb-uhren-tabelle td + td {
+	border-left: 1px solid #dbe3f5;
+}
+
+/* Zwei-Klick-Video (assets/js/video.js) */
+.scbb-video {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	max-width: 720px;
+	background: var(--wp--preset--color--scbb-blau-dunkel);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.scbb-video button {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	height: 100%;
+	padding: 20px;
+	color: #fff;
+	text-align: center;
+	cursor: pointer;
+}
+
+.scbb-video button:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: -6px;
+}
+
+.scbb-video__play {
+	display: grid;
+	place-items: center;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--scbb-blau);
+	font-size: 28px;
+}
+
+.scbb-video button:hover .scbb-video__play {
+	background: #fff;
+	color: var(--wp--preset--color--scbb-blau);
+}
+
+.scbb-video__titel {
+	font-weight: 600;
+	font-size: 1.1rem;
+}
+
+.scbb-video__hinweis {
+	font-size: 0.85rem;
+	opacity: 0.85;
+}
+
+.scbb-video__hinweis a {
+	color: #fff;
+}
+
+.scbb-video iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
 }
 
 /* Überschriften im Hinweiskasten nicht zu groß */

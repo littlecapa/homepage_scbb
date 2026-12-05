@@ -67,6 +67,10 @@ add_action(
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-verdeckt' ) ) {
 			wp_enqueue_script( 'scbb-verdeckt', get_theme_file_uri( 'assets/js/verdeckt.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
 		}
+		// Zwei-Klick-Video (Klasse scbb-video, z. B. /uhreneinstellungen/): YouTube erst nach Klick
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-video' ) ) {
+			wp_enqueue_script( 'scbb-video', get_theme_file_uri( 'assets/js/video.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+		}
 		// Turnier-Voranmeldung (Container mit Klasse scbb-anmeldung, z. B. Blitz- und Schnellschachseite)
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-anmeldung' ) ) {
 			wp_enqueue_script( 'scbb-anmeldung', get_theme_file_uri( 'assets/js/anmeldung.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
