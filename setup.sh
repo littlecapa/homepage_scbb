@@ -234,6 +234,10 @@ U20_ID=$(ensure_page u20 "U20" "$MANNSCHAFTEN_ID" publish)
 sync_content "$U16_ID" mannschaften-u16.html
 sync_content "$U20_ID" mannschaften-u20.html
 
+# Uhreneinstellungen (/uhreneinstellungen/, DGT 2010), verlinkt von Turniere und Mannschaften, nicht im Menü
+UHREN_ID=$(ensure_page uhreneinstellungen "Uhreneinstellungen" 0 publish)
+sync_content "$UHREN_ID" uhreneinstellungen.html
+
 # Termine (/termine/): Tabelle „Nächste Termine“, monatlich weiterrollen (content/termine.html)
 TERMINE_ID=$(ensure_page termine "Nächste Termine" 0 publish)
 wp post update "$TERMINE_ID" --post_title="Nächste Termine" >/dev/null  # Titel auch bei bestehender Seite
