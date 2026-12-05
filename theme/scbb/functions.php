@@ -19,7 +19,7 @@ function scbb_daten() {
 		'ort_bus_en'  => 'Bus 540 and 640, stop “An der Wolfsburg”',
 		'instagram'   => 'https://www.instagram.com/schachclub_bonn_beuel/',
 		'insta_name'  => '@schachclub_bonn_beuel',
-		'spenden'     => 'https://www.hiermitherz.de/project/unterstuetzung-der-schachjugend-des-sc-bonn-beuel-3c0610/',
+		'spenden'     => 'https://www.hiermitherz.de/project/unterstuetzung-der-schachjugend-des-sc-bonn-beuel-16c4a0/',
 		// REST-API der Turnieranmeldung (Azure-App, Repo az_dj_lc_app, App turnieranmeldung)
 		'anmeldung_api' => 'https://littlecapa.com/turnieranmeldung/api/',
 	);
