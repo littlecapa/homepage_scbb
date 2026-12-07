@@ -8,7 +8,7 @@ set -euo pipefail
 WP_PATH="${WP_PATH:-$HOME/public}"
 wp() { command wp --path="$WP_PATH" "$@"; }
 DIR="$HOME/scbb-content/news/2026-12-06-2m-vdsf"
-SLUG=2-mannschaft-gewinnt-hoch-gegen-vdsf-bonn-2
+SLUG=2-mannschaft-gewinnt-21-11-gegen-vdsf-bonn-2
 
 if wp option get scbb_migration_018 >/dev/null 2>&1; then
   echo "Migration 018 wurde bereits am $(wp option get scbb_migration_018) ausgeführt – nichts zu tun."
@@ -25,7 +25,7 @@ POST_ID=$(wp post create --post_type=post --post_status=publish \
   --post_date="2026-12-06 17:00:00" \
   --post_name=$SLUG \
   --post_category="$KAT_ID" \
-  --post_title="2. Mannschaft gewinnt hoch gegen VdSF Bonn 2" --porcelain)
+  --post_title="2. Mannschaft gewinnt 21:11 (6,5:1,5) gegen VdSF Bonn 2" --porcelain)
 
 ALT="Vier Spieler der 2. Mannschaft in blauen Vereinshoodies vor dem Spiellokal"
 FOTO=$(wp media import "$DIR/2m-2026-12-06-vdsf.jpg" --post_id="$POST_ID" --featured_image \
@@ -34,7 +34,7 @@ U_FOTO=$(wp eval "echo wp_get_attachment_image_url($FOTO, 'large');")
 
 INHALT=$(cat <<HTML
 <!-- wp:paragraph -->
-<p>Am 4. Spieltag der Bezirksliga hat die 2. Mannschaft die zweite Mannschaft der Stadtverwaltung, VdSF Bonn 2, deutlich mit 21:11 besiegt. Sechs Siege, ein Remis und nur eine Niederlage – an sieben von acht Brettern blieben wir ungeschlagen.</p>
+<p>Am 4. Spieltag der Bezirksliga hat die 2. Mannschaft die zweite Mannschaft der Stadtverwaltung, VdSF Bonn 2, mit 21:11 (6,5:1,5) besiegt. Sechs Siege, ein Remis und nur eine Niederlage – an sieben von acht Brettern blieben wir ungeschlagen.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:image {"id":$FOTO,"sizeSlug":"large","linkDestination":"none","className":"scbb-foto"} -->
@@ -59,7 +59,7 @@ INHALT=$(cat <<HTML
 HTML
 )
 wp post update "$POST_ID" --post_content="$(printf '%s' "$INHALT")" \
-  --post_excerpt="Die 2. Mannschaft besiegte am 4. Spieltag der Bezirksliga VdSF Bonn 2 deutlich mit 21:11 – sechs Siege, ein Remis, eine Niederlage."
+  --post_excerpt="Die 2. Mannschaft besiegte am 4. Spieltag der Bezirksliga VdSF Bonn 2 mit 21:11 (6,5:1,5) – sechs Siege, ein Remis, eine Niederlage."
 
 wp option add scbb_migration_018 "$(date +%Y-%m-%d)" --autoload=no
 echo "Fertig: Beitrag $POST_ID (Kategorie $KAT_ID), Bild $FOTO."
