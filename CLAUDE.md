@@ -1,0 +1,40 @@
+# homepage_scbb – Hinweise für Claude
+
+Vereinsseite Schachclub Bonn Beuel (WordPress bei IONOS, Child-Theme `theme/scbb/`, feste Seiten in `content/`).
+Ausführliche Doku, Entscheidungen und Ist-Stand: Confluence-Runbook „Runbook: WordPress-Neuaufbau bei IONOS“
+(https://littlecapa.atlassian.net/wiki/spaces/HS/pages/871661569).
+
+## Arbeitsregeln
+- **Commit und Push getrennt:** erst committen und den Diff zeigen, pushen und ausrollen nur nach ausdrücklichem Okay von Roger.
+- **Runbook bei jedem Commit aktualisieren:** neue Zeile in der Tabelle „Entscheidungen“ (Datum, Änderung mit Commit-Hash,
+  Grund/Quelle, z. B. „Wunsch Roger“) und bei Bedarf „Ist-Stand der Umgebung“ (Datum, Commit).
+- **Repo ist öffentlich:** keine Passwörter, Schlüssel, SSH-Host oder -Benutzer ins Repo, auch nicht ins Runbook.
+  Zugangsdaten stehen nur auf der eingeschränkten Confluence-Seite „Zugangsdaten (vertraulich)“ und im Passwort-Manager.
+  `.deploy.env` steht in `.gitignore` und bleibt lokal.
+- Änderungen an Konfiguration, Design und festen Seiten nur über das Repo, nicht im Dashboard oder Website-Editor:
+  `setup.sh` verwirft Editor-Anpassungen und überschreibt geänderte Seiten aus `content/`.
+- Nur Texte übernehmen, die Roger liefert oder freigibt; keine fremden Texte oder Bilder (Ausnahmen nur per Entscheidung im Runbook).
+- Anrede auf der Website: „ihr“. Platz sparsam nutzen.
+
+## Deploy
+```bash
+git pull
+./deploy.sh          # rsync theme/scbb + content/, danach setup.sh auf dem Server (legt vorher ein DB-Backup an)
+ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je genau einmal
+```
+- Zugang per SSH-Schlüssel, ein eigener Schlüssel je Rechner (in `~/.ssh/authorized_keys` auf dem Server; einzeln entfernbar).
+  Ohne Schlüssel fragt der Server nach dem Passwort – das gibt nur Roger selbst ein.
+- `.deploy.env` enthält eine Zeile `SCBB_SSH=<ssh-benutzer>@<ssh-host>` (Werte: „Zugangsdaten (vertraulich)“).
+- Ein Push allein ändert die Website nicht; es gibt keinen CI-Deploy.
+- Nach CSS-Änderungen `Version` in `theme/scbb/style.css` erhöhen. Der Server cacht Seiten bis zu einer Stunde.
+- Nach dem Deploy die geänderten Seiten live prüfen.
+
+## Kacheln „Aktuelles“ (Startseite)
+- Kacheln in `theme/scbb/patterns/aktuelles.php` (`$scbb_aktuelles`: Bild, Alt-Text, Bildnachweis, Titel, Text, Ziel, Linktext),
+  Bilder unter `theme/scbb/assets/fotos/aktuelles/`.
+- Schach-WM 2026: Kachel und Detailseite `content/schach-wm-2026.html` immer gemeinsam ändern
+  (Überschrift und Absatz der neuesten Partie, Kasten „Aktueller Spielstand“, Analyse-Link oben in die Liste,
+  Kopfkommentar mit der Link-Zuordnung).
+- ChessBase-Analysen: Partie 1 = `…-analyse` (ohne Nummer), ab Partie 8 um eins verschoben (Partie N = `…-analyse-(N+1)`).
+  Vor dem Eintragen den Seitentitel des Links prüfen.
+- Spielstand in der Kachel mit Wortverbinder (U+2060) nach dem Halbgeviertstrich, damit „5–6“ nicht umbricht.
