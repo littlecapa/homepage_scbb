@@ -167,6 +167,8 @@ NEU_ID=$(ensure_page neue-website "Unsere neue Website" 0 publish)
 sync_content "$NEU_ID" neue-website.html
 WM_ID=$(ensure_page schach-wm-2026 "Schach-WM 2026: Gukesh – Sindarov" 0 publish)
 sync_content "$WM_ID" schach-wm-2026.html
+WELTMEISTER_ID=$(ensure_page weltmeister "Die Schachweltmeister" "$WM_ID" publish)
+sync_content "$WELTMEISTER_ID" schach-weltmeister.html
 
 # Jugendseiten (Inhalt von littlecapa.com/jugendschach übernommen, 2026-11-26). Beim Anlegen direkt veröffentlicht.
 JUGEND_ID=$(ensure_page jugend "Schachjugend" 0 publish)
