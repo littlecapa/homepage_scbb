@@ -11,13 +11,13 @@
 // Leere Liste ($scbb_aktuelles = array();) blendet den Abschnitt aus.
 $scbb_aktuelles = array(
 	array(
-		'bild'     => 'neue-website.jpg',
-		'alt'      => 'Die neue Startseite des Schachclubs im Browserfenster',
+		'bild'     => 'geschichte.jpg',
+		'alt'      => 'Titelseiten der Vereinszeitung „en passant“ von 1981 bis heute',
 		'nachweis' => '',
-		'titel'    => 'Willkommen auf unserer neuen Website',
-		'text'     => 'Alle News seit 2015, Partien zum Nachspielen, Termine, Turnierergebnisse und unsere Vereinszeitung – jetzt übersichtlich und auch auf dem Handy.',
-		'ziel'     => '/neue-website/',
-		'link'     => 'Weiterlesen',
+		'titel'    => 'Unsere Vereinsgeschichte seit 1946',
+		'text'     => 'Angestoßen von Hans-Bernd von der Lippe haben wir die Geschichte unseres Vereins aufgeschrieben. Und unsere Vereinszeitung „en passant“ ist jetzt mit allen Heften seit 1981 online und durchsuchbar.',
+		'ziel'     => '/geschichte/',
+		'link'     => 'Zur Geschichte',
 	),
 	array(
 		'bild'     => 'wm-2026-partie-5.jpg',
