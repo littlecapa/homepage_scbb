@@ -152,6 +152,12 @@ for id in "$UEBER_ID" "$VORSTAND_ID"; do
   [ "$(wp post get "$id" --field=post_status)" = publish ] || wp post update "$id" --post_status=publish
 done
 
+# Vereinsgeschichte (/geschichte/) mit Unterseite Schlegel (/geschichte/schlegel/), verlinkt von „Über uns“, nicht im Menü
+GESCHICHTE_ID=$(ensure_page geschichte "Von Dollendorf nach Beuel: unser Verein seit 1946" 0 publish)
+SCHLEGEL_ID=$(ensure_page schlegel "August Wilhelm von Schlegel und das Schach in Bonn" "$GESCHICHTE_ID" publish)
+sync_content "$GESCHICHTE_ID" geschichte.html
+sync_content "$SCHLEGEL_ID" geschichte-schlegel.html
+
 # Kontakt (Inhalt von scbb.de/kontakt, 2026-11-29). Die IONOS-Onboarding-Seite „kontakt“ (Entwurf) wird überschrieben und veröffentlicht.
 KONTAKT_ID=$(ensure_page kontakt "Kontakt" 0 publish)
 sync_content "$KONTAKT_ID" kontakt.html

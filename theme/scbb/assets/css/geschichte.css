@@ -1,0 +1,170 @@
+/* Vereinsgeschichte (/geschichte/) und Schlegel (/geschichte/schlegel/).
+   Gestaltung aus dem Übergabe-Paket von Roger (2026-12-11), auf den Rahmen .scbb-hist beschränkt.
+   Schrift: Fira Sans des Themes (lokal, kein Google Fonts). Nur hell, weil die Website keinen Dunkelmodus hat.
+   Geladen nur auf Seiten mit .scbb-hist (functions.php). */
+.scbb-hist { color-scheme: light; --schrift: "Fira Sans",sans-serif; --bg: #ffffff; --ink: #18212b; --mute: #5b6672; --line: #dde3e9; --river: #2f6fa3; --riverbg: #e8f1f8; --red: #c8302b; --land: #f4f6f8; }
+.scbb-hist * { box-sizing: border-box; min-width: 0; }
+.scbb-hist { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--schrift); overflow-x: clip; }
+.scbb-hist h1, .scbb-hist h2, .scbb-hist h3, .scbb-hist .sans { font-family: var(--schrift); }
+.scbb-hist h1 { font-size: clamp(34px,5vw,52px); line-height: 1.05; font-weight: 800; margin: 0 0 12px; text-wrap: balance; }
+.scbb-hist h2 { font-size: clamp(24px,3vw,32px); line-height: 1.1; font-weight: 800; margin: 0 0 14px; text-wrap: balance; }
+.scbb-hist h3 { font-size: 17px; font-weight: 800; margin: 22px 0 4px; }
+.scbb-hist a { color: var(--river); }
+.scbb-hist .band { padding: clamp(28px,4vw,56px) max(5vw,16px); }
+.scbb-hist .wrap { max-width: 1180px; margin: 0 auto; }
+.scbb-hist .col { max-width: 720px; }
+
+@media (prefers-reduced-motion:reduce) {
+	.scbb-hist *, .scbb-hist *::before, .scbb-hist *::after { animation: none!important; transition: none!important; }
+}
+
+
+/* ---------- Seite Geschichte ---------- */
+.scbb-hist--geschichte .top { border-bottom: 1px solid var(--line); }
+.scbb-hist--geschichte .lede { font-size: 19px; color: var(--mute); max-width: 640px; margin: 0; }
+.scbb-hist--geschichte .by { font: 500 14px/1.4 var(--schrift); color: var(--mute); margin-top: 14px; }
+.scbb-hist--geschichte .tree { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; margin-top: 30px; font-family: var(--schrift); }
+.scbb-hist--geschichte .step { position: relative; padding: 14px 16px 14px 0; border-top: 4px solid var(--river); }
+.scbb-hist--geschichte .step:last-child { border-top-color: var(--red); }
+.scbb-hist--geschichte .yr { font-size: 28px; font-weight: 800; line-height: 1; }
+.scbb-hist--geschichte .plus { font-size: 14px; color: var(--mute); margin: 8px 0 4px; }
+.scbb-hist--geschichte .nm { font-size: 15px; font-weight: 800; line-height: 1.25; }
+.scbb-hist--geschichte .step:last-child .nm { color: var(--red); }
+
+@media(max-width:760px) {
+	.scbb-hist--geschichte .tree { grid-template-columns: 1fr; }
+	.scbb-hist--geschichte .step { border-top: 0; border-left: 4px solid var(--river); padding: 6px 0 14px 14px; }
+	.scbb-hist--geschichte .step:last-child { border-left-color: var(--red); }
+}
+
+.scbb-hist--geschichte .mapgrid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: clamp(20px,3vw,40px); align-items: start; margin-top: 8px; }
+.scbb-hist--geschichte .fig { position: relative; aspect-ratio: 1000/930; background: var(--land); border-radius: 6px; overflow: hidden; }
+.scbb-hist--geschichte .fig>svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scbb-hist--geschichte .fig.ins { aspect-ratio: 600/450; }
+.scbb-hist--geschichte .cap { font: 800 15px/1.3 var(--schrift); margin: 22px 0 8px; }
+.scbb-hist--geschichte .mk, .scbb-hist--geschichte .mk2 { cursor: pointer; }
+.scbb-hist--geschichte .lbl { paint-order: stroke; stroke: var(--land); stroke-width: 6px; stroke-linejoin: round; }
+.scbb-hist--geschichte .st { list-style: none; margin: 0; padding: 0; font-family: var(--schrift); }
+.scbb-hist--geschichte .st>li { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; padding: 12px 6px; border-bottom: 1px solid var(--line); border-radius: 4px; cursor: pointer; transition: background .2s; }
+.scbb-hist--geschichte .st>li:hover, .scbb-hist--geschichte .st>li.on { background: var(--riverbg); }
+.scbb-hist--geschichte .st>li:focus-visible { outline: 2px solid var(--river); outline-offset: 2px; }
+.scbb-hist--geschichte .no { width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font: 800 14px/28px var(--schrift); text-align: center; }
+.scbb-hist--geschichte .pl { font-weight: 800; font-size: 16px; line-height: 1.25; }
+.scbb-hist--geschichte .when { font-size: 14px; color: var(--mute); white-space: nowrap; }
+.scbb-hist--geschichte .sub { margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--mute); line-height: 1.5; }
+.scbb-hist--geschichte .sub b { color: var(--ink); font-weight: 500; }
+.scbb-hist--geschichte .note { font: 14px/1.45 var(--schrift); color: var(--mute); margin-top: 10px; }
+
+@media(max-width:760px) {
+	.scbb-hist--geschichte .mapgrid { grid-template-columns: 1fr; }
+}
+
+.scbb-hist--geschichte .txt { border-top: 1px solid var(--line); }
+.scbb-hist--geschichte .txt p { margin: 0 0 14px; }
+.scbb-hist--geschichte .quote { border-left: 4px solid var(--river); padding: 2px 0 2px 16px; margin: 18px 0; color: var(--mute); }
+.scbb-hist--geschichte .game { margin: 22px 0 26px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--land); }
+.scbb-hist--geschichte .ghead { font: 800 16px/1.3 var(--schrift); margin: 0; }
+.scbb-hist--geschichte .gmeta { font: 14px/1.45 var(--schrift); color: var(--mute); margin: 4px 0 14px; }
+.scbb-hist--geschichte .gwrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: 18px; align-items: start; }
+.scbb-hist--geschichte .board { display: grid; grid-template-columns: repeat(8,1fr); aspect-ratio: 1; border: 3px solid var(--ink); border-radius: 3px; overflow: hidden; user-select: none; }
+.scbb-hist--geschichte .sq { position: relative; display: flex; align-items: center; justify-content: center; font-size: clamp(22px,5.4vw,38px); line-height: 1; aspect-ratio: 1; }
+.scbb-hist--geschichte .sq.l { background: #eedfc4; }
+.scbb-hist--geschichte .sq.d { background: #a9805b; }
+.scbb-hist--geschichte .sq.hl::after { content: ""; position: absolute; inset: 0; background: rgba(240,200,40,.42); }
+.scbb-hist--geschichte .pc { position: relative; z-index: 1; font-family: "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif; }
+.scbb-hist--geschichte .pc.w { color: #fff; text-shadow: 0 0 1px #000,0 0 1px #000,0 0 2px #000; }
+.scbb-hist--geschichte .pc.b { color: #111; text-shadow: 0 0 1px #fff; }
+.scbb-hist--geschichte .crd { position: absolute; font: 600 10px var(--schrift); opacity: .7; color: #3b2a1a; }
+.scbb-hist--geschichte .crd.f { bottom: 1px; right: 3px; }
+.scbb-hist--geschichte .crd.r { top: 1px; left: 3px; }
+.scbb-hist--geschichte .ctl { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.scbb-hist--geschichte .ctl button { min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 800 16px var(--schrift); cursor: pointer; }
+.scbb-hist--geschichte .ctl button:focus-visible { outline: 2px solid var(--river); }
+.scbb-hist--geschichte .ctl .flip { margin-left: auto; font-weight: 500; font-size: 14px; padding: 0 12px; }
+.scbb-hist--geschichte .mv { max-height: 330px; overflow-y: auto; font: 15px/1.7 var(--schrift); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.scbb-hist--geschichte .mv .n { color: var(--mute); margin-right: 3px; }
+.scbb-hist--geschichte .mv span.m { cursor: pointer; padding: 1px 4px; border-radius: 4px; margin-right: 4px; white-space: nowrap; }
+.scbb-hist--geschichte .mv span.m:hover { background: var(--riverbg); }
+.scbb-hist--geschichte .mv span.m.on { background: var(--red); color: #fff; }
+.scbb-hist--geschichte .mv span.m.c { font-weight: 800; }
+.scbb-hist--geschichte .game .note { min-height: 3.2em; margin: 10px 0 0; font: 15px/1.45 var(--schrift); }
+
+@media(max-width:640px) {
+	.scbb-hist--geschichte .gwrap { grid-template-columns: 1fr; }
+	.scbb-hist--geschichte .mv { max-height: 180px; }
+}
+
+.scbb-hist--geschichte .honor { border-top: 1px solid var(--line); }
+.scbb-hist--geschichte .chairs { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; font-family: var(--schrift); }
+.scbb-hist--geschichte .chairs li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.scbb-hist--geschichte .chairs .y { color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scbb-hist--geschichte .ehren { font: 15px/1.5 var(--schrift); color: var(--mute); margin-top: 16px; }
+.scbb-hist--geschichte .more { border-top: 1px solid var(--line); }
+.scbb-hist--geschichte .links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 14px; }
+.scbb-hist--geschichte .links li { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; background: var(--bg); }
+.scbb-hist--geschichte .links a { font: 800 16px/1.3 var(--schrift); color: var(--river); text-decoration: none; }
+.scbb-hist--geschichte .links a:hover, .scbb-hist--geschichte .links a:focus-visible { text-decoration: underline; }
+.scbb-hist--geschichte .links .src { display: block; font: 13px/1.4 var(--schrift); color: var(--mute); margin: 4px 0 6px; }
+.scbb-hist--geschichte .links p { margin: 0; font-size: 15px; line-height: 1.45; }
+
+/* ---------- Seite Schlegel ---------- */
+.scbb-hist--schlegel { color-scheme: light; --schrift: "Fira Sans",sans-serif; --bg: #ffffff; --ink: #18212b; --mute: #5b6672; --line: #dde3e9; --river: #2f6fa3; --riverbg: #e8f1f8; --red: #c8302b; --land: #f4f6f8; }
+.scbb-hist--schlegel * { box-sizing: border-box; min-width: 0; }
+.scbb-hist--schlegel { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--schrift); overflow-x: clip; }
+.scbb-hist--schlegel h1, .scbb-hist--schlegel h2, .scbb-hist--schlegel h3 { font-family: var(--schrift); }
+.scbb-hist--schlegel h1 { font-size: clamp(32px,5vw,50px); line-height: 1.05; font-weight: 800; margin: 0 0 12px; text-wrap: balance; }
+.scbb-hist--schlegel h2 { font-size: clamp(24px,3vw,30px); line-height: 1.1; font-weight: 800; margin: 0 0 14px; text-wrap: balance; }
+.scbb-hist--schlegel .band { padding: clamp(28px,4vw,56px) max(5vw,16px); }
+.scbb-hist--schlegel .wrap { max-width: 1180px; margin: 0 auto; }
+.scbb-hist--schlegel .col { max-width: 720px; }
+.scbb-hist--schlegel a { color: var(--river); }
+
+@media (prefers-reduced-motion:reduce) {
+	.scbb-hist--schlegel *, .scbb-hist--schlegel *::before, .scbb-hist--schlegel *::after { animation: none!important; transition: none!important; }
+}
+
+.scbb-hist--schlegel .top { border-bottom: 1px solid var(--line); }
+.scbb-hist--schlegel .back { font: 500 14px var(--schrift); text-decoration: none; display: inline-block; margin-bottom: 18px; }
+.scbb-hist--schlegel .lede { font-size: 19px; color: var(--mute); max-width: 660px; margin: 0; }
+.scbb-hist--schlegel .life { margin-top: 34px; font-family: var(--schrift); }
+.scbb-hist--schlegel .axis { position: relative; height: 62px; border-bottom: 3px solid var(--ink); }
+.scbb-hist--schlegel .span { position: absolute; bottom: -3px; height: 14px; background: var(--river); border-radius: 3px 3px 0 0; }
+.scbb-hist--schlegel .club { position: absolute; bottom: -3px; height: 46px; background: var(--red); border-radius: 3px 3px 0 0; }
+.scbb-hist--schlegel .club b { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 14px; color: var(--red); }
+.scbb-hist--schlegel .ticks { position: relative; height: 66px; }
+.scbb-hist--schlegel .tk { position: absolute; top: 8px; transform: translateX(-50%); text-align: center; font-size: 13px; color: var(--mute); line-height: 1.3; width: 110px; }
+.scbb-hist--schlegel .tk strong { display: block; color: var(--ink); font-size: 15px; }
+.scbb-hist--schlegel .tk::before { content: ""; position: absolute; top: -11px; left: var(--x,50%); width: 2px; height: 8px; background: var(--ink); }
+.scbb-hist--schlegel .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--mute); margin-top: 6px; }
+.scbb-hist--schlegel .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+@media(max-width:600px) {
+	.scbb-hist--schlegel .tk { width: 64px; font-size: 11px; }
+	.scbb-hist--schlegel .tk strong { font-size: 13px; }
+	.scbb-hist--schlegel .tk.opt { display: none; }
+}
+
+.scbb-hist--schlegel .bio p { margin: 0 0 14px; }
+.scbb-hist--schlegel .src { border-top: 1px solid var(--line); }
+.scbb-hist--schlegel .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 14px; }
+.scbb-hist--schlegel .cards li { border: 1px solid var(--line); border-left: 5px solid var(--river); border-radius: 6px; padding: 14px 16px; background: var(--land); }
+.scbb-hist--schlegel .cards li.warn { border-left-color: var(--red); }
+.scbb-hist--schlegel .cards .yr { font: 800 22px/1 var(--schrift); }
+.scbb-hist--schlegel .cards .who { font: 500 14px/1.4 var(--schrift); color: var(--mute); margin: 6px 0 8px; }
+.scbb-hist--schlegel .cards p { margin: 0; font-size: 16px; line-height: 1.5; }
+.scbb-hist--schlegel .story p { margin: 0 0 14px; }
+.scbb-hist--schlegel .story blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--red); font-size: 19px; line-height: 1.5; font-style: italic; }
+.scbb-hist--schlegel .today { border-top: 1px solid var(--line); }
+.scbb-hist--schlegel .today p { margin: 0 0 14px; }
+.scbb-hist--schlegel .lit { border-top: 1px solid var(--line); }
+.scbb-hist--schlegel .lit ul { margin: 0; padding-left: 20px; }
+.scbb-hist--schlegel .lit li { margin: 0 0 10px; }
+.scbb-hist--schlegel .lit .m { color: var(--mute); font-size: 15px; }
+
+/* ---------- Anpassung an das Theme ---------- */
+.scbb-hist { font-weight: 400; }
+.scbb-hist .band { padding-inline: 0; } /* Seitenrand kommt vom Theme */
+.scbb-hist .band:first-child { padding-top: 0; }
+.scbb-hist .wrap:not(.col) { max-width: none; } /* bündig mit Kopf- und Fußbereich */
+.scbb-hist--geschichte .when { white-space: normal; } /* lange Angaben nicht abschneiden */
+.scbb-hist .links p a { font: inherit; text-decoration: underline; }
