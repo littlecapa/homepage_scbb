@@ -2,7 +2,7 @@
    Gestaltung aus dem Übergabe-Paket von Roger (2026-12-11), auf den Rahmen .scbb-hist beschränkt.
    Schrift: Fira Sans des Themes (lokal, kein Google Fonts). Nur hell, weil die Website keinen Dunkelmodus hat.
    Geladen nur auf Seiten mit .scbb-hist (functions.php). */
-.scbb-hist { color-scheme: light; --schrift: "Fira Sans",sans-serif; --bg: #ffffff; --ink: #18212b; --mute: #5b6672; --line: #dde3e9; --river: #2f6fa3; --riverbg: #e8f1f8; --red: #c8302b; --land: #f4f6f8; }
+.scbb-hist { --vilich: #2f7d4f; color-scheme: light; --schrift: "Fira Sans",sans-serif; --bg: #ffffff; --ink: #18212b; --mute: #5b6672; --line: #dde3e9; --river: #2f6fa3; --riverbg: #e8f1f8; --red: #c8302b; --land: #f4f6f8; }
 .scbb-hist * { box-sizing: border-box; min-width: 0; }
 .scbb-hist { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--schrift); overflow-x: clip; }
 .scbb-hist h1, .scbb-hist h2, .scbb-hist h3, .scbb-hist .sans { font-family: var(--schrift); }
