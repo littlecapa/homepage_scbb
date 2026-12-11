@@ -12,14 +12,14 @@ const bridges=[["Konrad-Adenauer-Brücke",[7.1394,50.7127],[7.1450,50.7195],[7.1
 const towns=[["Bonn",7.092,50.7290,"end",26,1],["Beuel",7.1215,50.7300,"start",26,1],["Bad Godesberg",7.156,50.685,"end",26,1],["Tannenbusch",7.0437,50.7475,"middle",22,0],["Vilich",7.1285,50.7530,"start",22,0],["Pützchen",7.1495,50.7431,"start",22,0],["Küdinghoven",7.1500,50.7295,"start",22,0],
  ["Oberkassel",7.1690,50.7125,"start",22,0],["Plittersdorf",7.1620,50.6985,"end",22,0],["Rheinaue",7.1330,50.7150,"end",22,0],["Niederdollendorf",7.1985,50.7018,"end",22,0]];
 const S=[
- {n:1,pl:"Niederdollendorf",when:"bis 1984",pos:[7.1775,50.6950],sub:[
+ {n:1,pl:"Niederdollendorf",when:"bis um 1987/88",pos:[7.1775,50.6950],sub:[
    {k:"a",s:"Am Alten Brunnen",t:"Hotel Schäfer, später „Am Alten Brunnen“",w:"1965 · ab 1967/68 bis 1980",q:[7.1680,50.6962]},
    {k:"b",s:"Zum Anker",t:"Hotel Zum Anker am Rhein",w:"1965/66, Hochwasser!",q:[7.1634,50.6955]},
    {k:"c",s:"Dollendorfer Hof",t:"Dollendorfer Hof, Hauptstraße",w:"um 1967",q:[7.1673,50.6978]},
-   {k:"d",s:"Jugendheim",t:"Jugendheim, Hauptstraße",w:"1980–1984",q:[7.1692,50.6940]},
+   {k:"d",s:"Jugendheim",t:"Jugendheim, Hauptstraße",w:"ab 1980",q:[7.1692,50.6940]},
    {k:"e",s:"Schachbrett",t:"Freiluftschachbrett am Rheinufer",w:"ab 1972",q:[7.1632,50.6975]}]},
- {n:2,pl:"Gaststätte „Zum Dorfkrug“, Limperich",when:"1984–1988",pos:[7.142,50.724]},
- {n:3,pl:"Brückenforum, Friedrich-Breuer-Straße",when:"1988–2000",pos:[7.1151,50.7385]},
+ {n:2,pl:"Gaststätte „Zum Dorfkrug“, Limperich",when:"um 1987/88 bis 1989",pos:[7.142,50.724]},
+ {n:3,pl:"Brückenforum, Friedrich-Breuer-Straße",when:"1989–2000",pos:[7.1151,50.7385]},
  {n:4,pl:"Gustav-Heinemann-Haus, Tannenbusch",when:"ab 1993, zweites Lokal",pos:[7.0437,50.7528]},
  {n:5,pl:"AWO Beuel, Neustraße 86",when:"2001–2003",pos:[7.1271,50.7357]},
  {n:6,pl:"Tenten – Haus der Begegnung, An der Wolfsburg 1",when:"seit 2003",pos:[7.1162,50.7454]},
