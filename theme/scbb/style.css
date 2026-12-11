@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.33
+Version: 0.9.34
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -1367,6 +1367,118 @@ b {
 .scbb-ep-liste strong {
 	display: inline-block;
 	min-width: 3.2em;
+}
+
+/* En passant: Heftauswahl und Textsuche (assets/js/en-passant.js) */
+.scbb-ep[hidden] {
+	display: none;
+}
+.scbb-ep__felder {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+	gap: 16px;
+}
+.scbb-ep form {
+	margin: 0;
+	padding: 14px 18px 18px;
+	background: var(--wp--preset--color--scbb-blau-hell);
+	border-left: 6px solid var(--wp--preset--color--scbb-blau);
+	border-radius: 4px;
+}
+.scbb-ep h2 {
+	margin: 0 0 8px;
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+.scbb-ep__zeile {
+	display: flex;
+	align-items: end;
+	gap: 8px;
+}
+.scbb-ep__zeile label {
+	flex: 1 1 0;
+	min-width: 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+.scbb-ep__zeile :is(input, select) {
+	display: block;
+	width: 100%;
+	height: 42px;
+	box-sizing: border-box;
+	padding: 6px 9px;
+	border: 1px solid #b9c6e6;
+	border-radius: 4px;
+	background: #fff;
+	color: #1a1a1a;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 400;
+}
+.scbb-ep__zeile select:disabled {
+	opacity: 1;
+	color: #555;
+}
+.scbb-ep__zeile button {
+	height: 42px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--wp--preset--color--scbb-blau);
+	color: #fff;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.scbb-ep__zeile button:is(:hover, :focus-visible) {
+	background: var(--wp--preset--color--scbb-blau-dunkel);
+}
+.scbb-ep__status {
+	margin: 14px 0 6px;
+	font-weight: 600;
+}
+.scbb-ep__status:empty {
+	display: none;
+}
+.scbb-ep__heft {
+	border-bottom: 1px solid #d5dcef;
+}
+.scbb-ep__heft summary {
+	padding: 8px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+.scbb-ep__heft summary span {
+	margin-left: 0.7em;
+	color: #555;
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+.scbb-ep__heft ul {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+.scbb-ep__heft li {
+	display: grid;
+	grid-template-columns: 7em minmax(0, 1fr);
+	gap: 10px;
+	padding: 5px 0;
+	font-size: 0.95rem;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+.scbb-ep__heft mark {
+	padding: 0 1px;
+	background: #ffe58a;
+	color: inherit;
+}
+@media (max-width: 500px) {
+	.scbb-ep__heft li {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
 }
 
 /* ---------- Startseite: Aktuelles – zwei Bild-Kacheln mit Detailseite (patterns/aktuelles.php) ---------- */

@@ -29,6 +29,11 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 - Nach CSS-Änderungen `Version` in `theme/scbb/style.css` erhöhen. Der Server cacht Seiten bis zu einer Stunde.
 - Nach dem Deploy die geänderten Seiten live prüfen.
 
+## Vereinszeitung „En passant“ (/ueber/en-passant/)
+- Neues Heft: PDF als `ep-JJJJ-N.pdf` nach `public/wp-content/uploads/en-passant/` laden, Zeile in `content/en-passant.html`
+  ergänzen (daraus entsteht die Auswahl Jahr/Ausgabe), `./deploy.sh`, dann `tools/en-passant-index.sh` (Textsuche, nur auf dem Mac).
+- Die ausgelesenen Texte enthalten Namen von Mitgliedern: nur in der Datenbank (`scbb_ep_seiten`), nie ins Repo.
+
 ## Kacheln „Aktuelles“ (Startseite)
 - Kacheln in `theme/scbb/patterns/aktuelles.php` (`$scbb_aktuelles`: Bild, Alt-Text, Bildnachweis, Titel, Text, Ziel, Linktext),
   Bilder unter `theme/scbb/assets/fotos/aktuelles/`.

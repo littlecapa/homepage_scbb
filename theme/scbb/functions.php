@@ -55,6 +55,9 @@ function scbb_icon_mail( $size = 18 ) {
 	);
 }
 
+// Textsuche in der Vereinszeitung (REST-Route für /ueber/en-passant/)
+require_once __DIR__ . '/inc/en-passant-suche.php';
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
@@ -70,6 +73,11 @@ add_action(
 		// Zwei-Klick-Video (Klasse scbb-video, z. B. /uhreneinstellungen/): YouTube erst nach Klick
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-video' ) ) {
 			wp_enqueue_script( 'scbb-video', get_theme_file_uri( 'assets/js/video.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+		}
+		// Vereinszeitung (Klasse scbb-ep, /ueber/en-passant/): Auswahl nach Jahr/Ausgabe und Textsuche
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'class="scbb-ep"' ) ) {
+			wp_enqueue_script( 'scbb-en-passant', get_theme_file_uri( 'assets/js/en-passant.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
+			wp_add_inline_script( 'scbb-en-passant', 'window.scbbEnPassant = ' . wp_json_encode( array( 'api' => rest_url( 'scbb/v1/en-passant' ) ) ) . ';', 'before' );
 		}
 		// Vereinsgeschichte (Rahmen .scbb-hist, /geschichte/ und /geschichte/schlegel/): Stile, Karte, Partie, Lebenslinie
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-hist' ) ) {
