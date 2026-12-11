@@ -32,6 +32,9 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 ## Vereinszeitung „En passant“ (/ueber/en-passant/)
 - Neues Heft: PDF als `ep-JJJJ-N.pdf` nach `public/wp-content/uploads/en-passant/` laden, Zeile in `content/en-passant.html`
   ergänzen (daraus entsteht die Auswahl Jahr/Ausgabe), `./deploy.sh`, dann `tools/en-passant-index.sh` (Textsuche, nur auf dem Mac).
+- Hefte 1981–1987 sind fortlaufend gezählt (Nr. 1–22): Dateiname `ep-JJJJ-NN.pdf`, zweistellig; `18` = Doppelnummer 18/19, Nr. 2 fehlt.
+  Ihr Suchtext stammt aus Abschriften (bessere Qualität als die Textebene der PDFs) und liegt nur in `~/Library/Caches/scbb-en-passant/text/`: nicht löschen.
+  In `ep-1985-17.pdf` ist die Adressliste der Mitglieder abgedeckt: nicht durch das Original ersetzen.
 - Die ausgelesenen Texte enthalten Namen von Mitgliedern: nur in der Datenbank (`scbb_ep_seiten`), nie ins Repo.
 
 ## Kacheln „Aktuelles“ (Startseite)

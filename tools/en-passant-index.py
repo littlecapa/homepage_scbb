@@ -11,6 +11,7 @@ MASKE = [
     (re.compile(r'\b(Konto|Kto\.?|BLZ|Bankleitzahl)([-\s.:]*(?:Nr\.?|Nummer)?[\s.:]*)\d[\d\s]{4,}\d', re.I), r'\1 [Konto]'),
     (re.compile(r'\b(Tel(?:efon)?|Fon|Fax|Mobil|Handy|Ruf)\b([\s.:\-]*(?:Nr\.?)?[\s.:]*)\(?\d[\d\s/()\-–]{3,}\d', re.I), r'\1 [Telefon]'),
     (re.compile(r'(?<![\d.,:/])\(?0\d{2,5}\)?\s?[/\-–\s]\s?\d[\d\s\-]{2,}\d'), '[Telefon]'),
+    (re.compile(r'(\[Telefon\])(?:\s?[/,p.]+\s?\d{4,8}\b)+'), r'\1'),
     (re.compile(r'((?:\w|-)*(?:str\.|stra(?:ß|ss)e|weg|allee|gasse|platz))\s?\d{1,3}\s?[a-z]?\b', re.I), r'\1'),
 ]
 
@@ -34,7 +35,7 @@ print(f'CREATE TABLE {tab}_neu (heft VARCHAR(12) NOT NULL, seite SMALLINT UNSIGN
 n = 0
 for f in sorted(glob.glob(os.path.join(ordner, 'ep-*.json'))):
     heft = os.path.basename(f)[:-5]
-    assert re.fullmatch(r'ep-\d{4}(-\d)?', heft), heft
+    assert re.fullmatch(r'ep-\d{4}(-\d{1,2})?', heft), heft
     werte = []
     for s in json.load(open(f, encoding='utf8')):
         t = sauber(s['text'])

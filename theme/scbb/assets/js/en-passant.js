@@ -34,7 +34,7 @@
 	function hefteZeigen() {
 		var hefte = jahre[selJahr.value].hefte;
 		selHeft.length = 0;
-		hefte.forEach(function (h) { selHeft.add(new Option(hefte.length > 1 ? h.name : 'Jahresheft', h.url)); });
+		hefte.forEach(function (h) { selHeft.add(new Option(hefte.length > 1 || /^Nr/.test(h.name) ? h.name : 'Jahresheft', h.url)); });
 		selHeft.disabled = hefte.length < 2;
 	}
 	selJahr.addEventListener('change', hefteZeigen);
