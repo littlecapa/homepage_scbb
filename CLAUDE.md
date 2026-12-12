@@ -35,6 +35,10 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 - Hefte 1981–1987 sind fortlaufend gezählt (Nr. 1–22): Dateiname `ep-JJJJ-NN.pdf`, zweistellig; `18` = Doppelnummer 18/19, Nr. 2 fehlt.
   Ihr Suchtext stammt aus Abschriften (bessere Qualität als die Textebene der PDFs) und liegt nur in `~/Library/Caches/scbb-en-passant/text/`: nicht löschen.
   In `ep-1985-17.pdf` ist die Adressliste der Mitglieder abgedeckt: nicht durch das Original ersetzen.
+- `ep-1999-2.pdf` und `ep-2001-1.pdf` stammen aus dem MagentaCloud-Archiv (A4-Fassung bzw. 12 statt 10 Seiten). In 1/2001 ist eine
+  Abschrift als Textebene eingebettet (doppelte Zeilen, Vorbemerkung). Der Suchtext ist deshalb per Texterkennung erzeugt: die
+  Datei `ep-2001-1.json` nicht löschen. Sonst nimmt `ep-text` die Textebene.
+- Hefte 1989–1998: Archivfassung und unsere Fassung haben dieselben Scans. Unsere ist richtig gedreht, nicht ersetzen.
 - Die ausgelesenen Texte enthalten Namen von Mitgliedern: nur in der Datenbank (`scbb_ep_seiten`), nie ins Repo.
 
 ## Kacheln „Aktuelles“ (Startseite)
