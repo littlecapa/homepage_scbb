@@ -189,3 +189,11 @@
 .scbb-hist--geschichte .fotoschalter__namen ol { columns: 2; column-gap: 24px; margin: 10px 0 0; padding-left: 2.2em; font: 15px/1.5 var(--schrift); }
 .scbb-hist--geschichte .fotoschalter__namen li { break-inside: avoid; }
 @media (max-width: 520px) { .scbb-hist--geschichte .fotoschalter__namen ol { columns: 1; } }
+
+/* Presse-Archiv von Hans-Bernd von der Lippe: Hinweis mit aufklappbarem Inhaltsverzeichnis */
+.scbb-hist--geschichte .presse-archiv { margin: 26px 0 10px; padding: 16px 20px; background: var(--riverbg); border-left: 4px solid var(--river); border-radius: 4px; }
+.scbb-hist--geschichte .presse-archiv h3 { margin-top: 0; }
+.scbb-hist--geschichte .presse-archiv details { margin-top: 8px; }
+.scbb-hist--geschichte .presse-archiv summary { cursor: pointer; font-weight: 600; color: var(--river); }
+.scbb-hist--geschichte .presse-archiv ol { margin: 10px 0 0; padding-left: 2.4em; font: 15px/1.5 var(--schrift); }
+.scbb-hist--geschichte .presse-archiv li { margin-bottom: 3px; }

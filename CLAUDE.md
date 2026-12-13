@@ -41,6 +41,13 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 - Hefte 1989–1998: Archivfassung und unsere Fassung haben dieselben Scans. Unsere ist richtig gedreht, nicht ersetzen.
 - Die ausgelesenen Texte enthalten Namen von Mitgliedern: nur in der Datenbank (`scbb_ep_seiten`), nie ins Repo.
 
+## Presse-Archiv von Hans-Bernd von der Lippe (Geschichtsseite)
+
+- `presse-1965-1984.pdf` (Presseausschnitte 1965–1984, 48 Seiten, mit Inhaltsverzeichnis und klickbarem Namensindex) liegt nur auf
+  dem Server unter `public/wp-content/uploads/archiv/` (Upload per scp, nicht im Repo). Lokale Kopie: `~/Library/Caches/scbb-archiv/`.
+- Es ist die Bildschirmfassung (PDFKit, Bilder als JPEG optimiert: 32 statt 110 MB, alle 690 Links erhalten).
+- Das Inhaltsverzeichnis in `content/geschichte.html` verlinkt mit `#page=N+2` (Seite N des Archivs = PDF-Seite N+2), Namensindex ab PDF-Seite 45.
+
 ## Kacheln „Aktuelles“ (Startseite)
 - Kacheln in `theme/scbb/patterns/aktuelles.php` (`$scbb_aktuelles`: Bild, Alt-Text, Bildnachweis, Titel, Text, Ziel, Linktext),
   Bilder unter `theme/scbb/assets/fotos/aktuelles/`.
