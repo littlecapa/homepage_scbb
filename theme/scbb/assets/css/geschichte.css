@@ -168,3 +168,24 @@
 .scbb-hist .wrap:not(.col) { max-width: none; } /* bündig mit Kopf- und Fußbereich */
 .scbb-hist--geschichte .when { white-space: normal; } /* lange Angaben nicht abschneiden */
 .scbb-hist .links p a { font: inherit; text-decoration: underline; }
+
+/* Foto mit Schalter „Namen anzeigen“ (Treppenfoto 1966/67): ohne JavaScript, per Checkbox */
+.scbb-hist--geschichte .fotoschalter { max-width: 560px; margin: 22px auto 10px; }
+.scbb-hist--geschichte .fotoschalter__ein { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scbb-hist--geschichte .fotoschalter__label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font: 600 15px/1.4 var(--schrift); color: var(--ink); margin-bottom: 8px; user-select: none; }
+.scbb-hist--geschichte .fotoschalter__bahn { position: relative; width: 40px; height: 22px; border-radius: 11px; background: #b8c1ca; transition: background .15s; flex: none; }
+.scbb-hist--geschichte .fotoschalter__bahn::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+.scbb-hist--geschichte .fotoschalter__ein:checked + .fotoschalter__label .fotoschalter__bahn { background: var(--river); }
+.scbb-hist--geschichte .fotoschalter__ein:checked + .fotoschalter__label .fotoschalter__bahn::after { transform: translateX(18px); }
+.scbb-hist--geschichte .fotoschalter__ein:focus-visible + .fotoschalter__label .fotoschalter__bahn { outline: 2px solid var(--river); outline-offset: 2px; }
+.scbb-hist--geschichte .fotoschalter figure { margin: 0; }
+.scbb-hist--geschichte .fotoschalter img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.scbb-hist--geschichte .fotoschalter figcaption { font: 14px/1.45 var(--schrift); color: var(--mute); margin-top: 6px; }
+.scbb-hist--geschichte .fotoschalter img.fotoschalter__mit,
+.scbb-hist--geschichte .fotoschalter__namen { display: none; }
+.scbb-hist--geschichte .fotoschalter__ein:checked ~ figure img.fotoschalter__ohne { display: none; }
+.scbb-hist--geschichte .fotoschalter__ein:checked ~ figure img.fotoschalter__mit,
+.scbb-hist--geschichte .fotoschalter__ein:checked ~ .fotoschalter__namen { display: block; }
+.scbb-hist--geschichte .fotoschalter__namen ol { columns: 2; column-gap: 24px; margin: 10px 0 0; padding-left: 2.2em; font: 15px/1.5 var(--schrift); }
+.scbb-hist--geschichte .fotoschalter__namen li { break-inside: avoid; }
+@media (max-width: 520px) { .scbb-hist--geschichte .fotoschalter__namen ol { columns: 1; } }
