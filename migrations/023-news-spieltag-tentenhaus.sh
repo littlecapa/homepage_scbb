@@ -2,7 +2,7 @@
 # Einmalige Migration: Spieltag 13.12.2026 im Tentenhaus als News in der Kategorie „Mannschaften“:
 # 5. Mannschaft 9:7 gegen SF Lohmar 4, 4. Mannschaft 8:8 gegen SV Hennef 4, 3. Mannschaft 14:10 gegen Rheinbacher SF 2.
 # Text nach Roger (2026-12-13). Fotos in content/news/2026-12-13-spieltag-tentenhaus/ (von deploy.sh nach ~/scbb-content
-# übertragen); im Saalfoto sind die Gesichter weichgezeichnet. Namen der Gegner bewusst nicht im Beitrag (teils Jugendliche).
+# übertragen); im Saalfoto sind die Gesichter weichgezeichnet. Fotos von Irmuun und Artjom freigegeben (Angabe Roger). Namen der Gegner bewusst nicht im Beitrag (teils Jugendliche).
 # Ausführen NACH deploy.sh: ssh <ssh-benutzer>@<ssh-host> 'bash -s' < migrations/023-news-spieltag-tentenhaus.sh
 set -euo pipefail
 
@@ -33,7 +33,7 @@ SAAL=$(wp media import "$DIR/spieltag-2026-12-13-saal.jpg" --post_id="$POST_ID" 
   --title="Spieltag im Tentenhaus am 13.12.2026" --alt="Voller Spielsaal im Tentenhaus: zwei lange Tischreihen, an allen Brettern wird gespielt" --porcelain)
 FLUR=$(bild spieltag-2026-12-13-brett1.jpg "Brett 1 im Flur" "Zwei Spieler an Brett 1 an einem Tisch im Flur vor der Garderobe")
 IRMUUN=$(bild spieltag-2026-12-13-irmuun.jpg "Irmuun" "Irmuun im braunen Kapuzenpullover am Brett")
-KONZ=$(bild spieltag-2026-12-13-konzentration.jpg "Konzentration am Brett" "Ein junger Spieler im grauen Pullover stützt das Kinn auf die Hand und schaut aufs Brett")
+KONZ=$(bild spieltag-2026-12-13-konzentration.jpg "Artjom" "Artjom im grauen Pullover stützt das Kinn auf die Hand und schaut aufs Brett")
 url() { wp eval "echo wp_get_attachment_image_url($1, 'large');"; }
 U_SAAL=$(url $SAAL); U_FLUR=$(url $FLUR); U_IRMUUN=$(url $IRMUUN); U_KONZ=$(url $KONZ)
 
@@ -100,7 +100,7 @@ $T3
 <!-- /wp:image -->
 
 <!-- wp:image {"id":$KONZ,"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="$U_KONZ" alt="Ein junger Spieler im grauen Pullover stützt das Kinn auf die Hand und schaut aufs Brett" class="wp-image-$KONZ"/><figcaption class="wp-element-caption">Konzentration am Brett</figcaption></figure>
+<figure class="wp-block-image size-large"><img src="$U_KONZ" alt="Artjom im grauen Pullover stützt das Kinn auf die Hand und schaut aufs Brett" class="wp-image-$KONZ"/><figcaption class="wp-element-caption">Artjom (5. Mannschaft, Brett 4)</figcaption></figure>
 <!-- /wp:image --></figure>
 <!-- /wp:gallery -->
 
