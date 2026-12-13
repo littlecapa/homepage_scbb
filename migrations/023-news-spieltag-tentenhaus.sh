@@ -23,7 +23,7 @@ fi
 KAT_ID=$(wp term list category --slug=mannschaften --field=term_id)
 [ -n "$KAT_ID" ] || { echo "Kategorie „Mannschaften“ fehlt (Migration 006)."; exit 1; }
 POST_ID=$(wp post create --post_type=post --post_status=publish \
-  --post_date="2026-12-13 18:30:00" \
+  --post_date="2026-12-13 16:00:00" \
   --post_name=$SLUG \
   --post_category="$KAT_ID" \
   --post_title="Full House im Tentenhaus: zwei Siege und ein Remis" --porcelain)
