@@ -51,7 +51,9 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 ## Kacheln „Aktuelles“ (Startseite)
 - Kacheln in `theme/scbb/patterns/aktuelles.php` (`$scbb_aktuelles`: Bild, Alt-Text, Bildnachweis, Titel, Text, Ziel, Linktext),
   Bilder unter `theme/scbb/assets/fotos/aktuelles/`.
-- Schach-WM 2026: Kachel und Detailseite `content/schach-wm-2026.html` immer gemeinsam ändern
+- Seit 2026-12-16: links Jahresgruß des Vorstands (Ziel /termine/, nach Neujahr ersetzen), rechts Vereinsgeschichte.
+  Die WM-Kachel ist weg; die Seite /schach-wm-2026/ ist über die News „Javokhir Sindarov ist neuer Schachweltmeister!“ (Migration 025) erreichbar.
+- Schach-WM 2026 (abgeschlossen): Detailseite `content/schach-wm-2026.html` war früher immer gemeinsam mit der Kachel zu ändern
   (Überschrift und Absatz der neuesten Partie, Kasten „Aktueller Spielstand“, Analyse-Link oben in die Liste,
   Kopfkommentar mit der Link-Zuordnung).
 - ChessBase-Analysen: Partie 1 = `…-analyse` (ohne Nummer), ab Partie 8 um eins verschoben (Partie N = `…-analyse-(N+1)`).

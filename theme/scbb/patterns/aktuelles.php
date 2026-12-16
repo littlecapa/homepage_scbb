@@ -8,8 +8,16 @@
  */
 
 // ---- Kacheln: links, rechts. Bild unter assets/fotos/aktuelles/ (z. B. 1200×800; angezeigt 16:9, oberer Teil bleibt sichtbar), Ziel = Detailseite ----
-// Leere Liste ($scbb_aktuelles = array();) blendet den Abschnitt aus.
-$scbb_aktuelles = array(
+// Leere Liste ($scbb_aktuelles = array(
+	array(
+		'bild'     => 'jahreswechsel-2026.jpg',
+		'alt'      => 'Geschmückter Weihnachtsbaum mit Geschenken im Schnee, darüber Feuerwerk am Nachthimmel',
+		'nachweis' => '',
+		'titel'    => 'Schöne Feiertage und einen guten Rutsch!',
+		'text'     => 'Der Vorstand wünscht allen Mitgliedern und Gästen des Schachclubs Bonn/Beuel ein schönes Fest und einen guten Rutsch. Der nächste Vereinsabend ist am 5. Januar 2027: 17 Uhr Jugendtraining, 19:30 Uhr Blitzturnier. Schon mal vormerken: Am 26. Januar ist Jahreshauptversammlung (nur für Mitglieder).',
+		'ziel'     => '/termine/',
+		'link'     => 'Zu den Terminen',
+	),
 	array(
 		'bild'     => 'geschichte.jpg',
 		'alt'      => 'Titelseiten der Vereinszeitung „en passant“ von 1981 bis heute',
@@ -18,15 +26,6 @@ $scbb_aktuelles = array(
 		'text'     => 'Angestoßen von Hans-Bernd von der Lippe haben wir die Geschichte unseres Vereins aufgeschrieben. Und unsere Vereinszeitung „en passant“ ist jetzt mit allen Heften seit 1981 online und durchsuchbar.',
 		'ziel'     => '/geschichte/',
 		'link'     => 'Zur Geschichte',
-	),
-	array(
-		'bild'     => 'wm-2026-partie-5.jpg',
-		'alt'      => 'Javokhir Sindarov und Gukesh D. geben sich vor der Partie die Hand',
-		'nachweis' => 'Foto: Michal Walusza / FIDE',
-		'titel'    => 'Javokhir Sindarov ist neuer Schachweltmeister!',
-		'text'     => 'Remis in Partie 13: Sindarov gewinnt die WM 2026 gegen Gukesh mit 7,5–⁠5,5. Er ist der 19. Weltmeister der Geschichte.',
-		'ziel'     => '/schach-wm-2026/',
-		'link'     => 'Zur WM',
 	),
 );
 // ------------------------------------------------------------------------------------------------
