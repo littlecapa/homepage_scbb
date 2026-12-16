@@ -15,7 +15,7 @@ $scbb_aktuelles = array(
 		'alt'      => 'Geschmückter Weihnachtsbaum mit Geschenken im Schnee, darüber Feuerwerk am Nachthimmel',
 		'nachweis' => '',
 		'titel'    => 'Schöne Feiertage und einen guten Rutsch!',
-		'text'     => 'Der Vorstand wünscht allen Mitgliedern und Gästen des Schachclubs Bonn/Beuel ein schönes Fest und einen guten Rutsch. Der nächste Vereinsabend ist am 5. Januar 2027: 17 Uhr Jugendtraining, 20 Uhr Blitzturnier. Schon mal vormerken: Am 26. Januar ist Jahreshauptversammlung (nur für Mitglieder).',
+		'text'     => 'Der Vorstand wünscht allen Mitgliedern und Gästen des Schachclubs Bonn Beuel ein schönes Fest und einen guten Rutsch. Der nächste Vereinsabend ist am 5. Januar 2027: 17 Uhr Jugendtraining, 20 Uhr Blitzturnier. Schon mal vormerken: Am 26. Januar ist Jahreshauptversammlung (nur für Mitglieder).',
 		'ziel'     => '/termine/',
 		'link'     => 'Zu den Terminen',
 	),
