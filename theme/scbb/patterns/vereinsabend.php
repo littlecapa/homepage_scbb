@@ -25,6 +25,8 @@ $scbb_turniere = array(
 	1 => array( 'de' => 'Blitzturnier', 'en' => 'Blitz tournament', 'ziel' => '/turniere/blitzturniere/' ),
 	2 => array( 'de' => 'Schnellschachturnier', 'en' => 'Rapid tournament', 'ziel' => '/turniere/schnellschachturniere/' ),
 );
+// Dienstage ohne Vereinsabend (Ferien, Feiertage): werden bei „Nächster Termin“ übersprungen. Format JJJJ-MM-TT.
+$scbb_ausfall = array( '2026-12-22', '2026-12-29' );
 // Feste Texte
 $scbb_t = array(
 	'de' => array(
@@ -55,6 +57,9 @@ $scbb_heute = new DateTimeImmutable( 'now', wp_timezone() );
 $scbb_next  = ( (int) $scbb_heute->format( 'N' ) === $scbb_wochentag && (int) $scbb_heute->format( 'G' ) < 22 )
 	? $scbb_heute
 	: $scbb_heute->modify( 'next ' . array( 1 => 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday' )[ $scbb_wochentag ] );
+while ( in_array( $scbb_next->format( 'Y-m-d' ), $scbb_ausfall, true ) ) {
+	$scbb_next = $scbb_next->modify( '+7 days' );
+}
 $scbb_nth       = intdiv( (int) $scbb_next->format( 'j' ) - 1, 7 ) + 1;
 $scbb_extra     = $scbb_turniere[ $scbb_nth ] ?? null;
 $scbb_ist_heute = $scbb_next->format( 'Y-m-d' ) === $scbb_heute->format( 'Y-m-d' );
