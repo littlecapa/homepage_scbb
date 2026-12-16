@@ -8,7 +8,8 @@
  */
 
 // ---- Kacheln: links, rechts. Bild unter assets/fotos/aktuelles/ (z. B. 1200×800; angezeigt 16:9, oberer Teil bleibt sichtbar), Ziel = Detailseite ----
-// Leere Liste ($scbb_aktuelles = array(
+// Leere Liste ($scbb_aktuelles = array();) blendet den Abschnitt aus.
+$scbb_aktuelles = array(
 	array(
 		'bild'     => 'jahreswechsel-2026.jpg',
 		'alt'      => 'Geschmückter Weihnachtsbaum mit Geschenken im Schnee, darüber Feuerwerk am Nachthimmel',
