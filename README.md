@@ -27,6 +27,8 @@ ssh <ssh-benutzer>@<ssh-host> 'bash -s' < migrations/001-ionos-onboarding-aufrae
 ./deploy.sh
 ```
 
+Spielbericht einer Mannschaft veröffentlichen: siehe [docs/anleitung-spielbericht.md](docs/anleitung-spielbericht.md).
+
 Nach CSS-Änderungen die `Version` in `theme/scbb/style.css` erhöhen, damit Browser die neue Datei laden.
 
 SSH-Zugangsdaten stehen im Runbook, **nicht** in diesem öffentlichen Repo:

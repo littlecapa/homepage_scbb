@@ -29,6 +29,10 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 - Nach CSS-Änderungen `Version` in `theme/scbb/style.css` erhöhen. Der Server cacht Seiten bis zu einer Stunde.
 - Nach dem Deploy die geänderten Seiten live prüfen.
 
+## Spielberichte der Mannschaften
+- Ablauf Schritt für Schritt (Foto, News-Migration, Mannschaftsseite, Termine, Deploy, Runbook): `docs/anleitung-spielbericht.md`.
+- Einzelergebnisse: Heimmannschaft immer links, Ergebnis aus Heimsicht.
+
 ## Vereinszeitung „En passant“ (/ueber/en-passant/)
 - Neues Heft: PDF als `ep-JJJJ-N.pdf` nach `public/wp-content/uploads/en-passant/` laden, Zeile in `content/en-passant.html`
   ergänzen (daraus entsteht die Auswahl Jahr/Ausgabe), `./deploy.sh`, dann `tools/en-passant-index.sh` (Textsuche, nur auf dem Mac).
