@@ -210,6 +210,9 @@ SCHAENZCHEN_ID=$(ensure_page schaenzchen-turnier "Schänzchen-Turnier" "$TURNIER
 sync_content "$VPOKAL_ID" turniere-vereinspokal.html
 sync_content "$BPOKAL_ID" turniere-bayernpokal.html
 sync_content "$SCHAENZCHEN_ID" turniere-schaenzchen.html
+# Ehrentafel (/turniere/ehrentafel/): Sieger aller Vereinsturniere je Jahr, verlinkt von Turniere und Über uns
+EHRENTAFEL_ID=$(ensure_page ehrentafel "Ehrentafel" "$TURNIERE_ID" publish)
+sync_content "$EHRENTAFEL_ID" ehrentafel.html
 # Bezirks- & Verbandsturniere (/turniere/bezirks-und-verbandsturniere/), je Turnier eine Unterseite aus content/bezirksturniere/
 BEZIRK_ID=$(ensure_page bezirks-und-verbandsturniere "Bezirks- & Verbandsturniere" "$TURNIERE_ID" publish)
 sync_content "$BEZIRK_ID" turniere-bezirk.html
