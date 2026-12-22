@@ -26,6 +26,7 @@ $scbb_menu = array(
 			'Bayernpokal'                       => '/turniere/bayernpokal/',
 			'Schänzchen-Turnier'                => '/turniere/schaenzchen-turnier/',
 			'Bezirks- & Verbandsturniere'       => '/turniere/bezirks-und-verbandsturniere/',
+			'Turniere in der Region'            => '/turniere/turniere-in-der-region/',
 		),
 	),
 	'Mannschaften' => array(
