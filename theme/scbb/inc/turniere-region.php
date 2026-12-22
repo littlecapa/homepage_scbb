@@ -9,6 +9,22 @@
 function scbb_turniere_region_daten() {
 	return array(
 		array(
+			'von'  => '2027-01-23',
+			'bis'  => '2027-01-23',
+			'name' => 'Elo-Blitz-Open Brühl',
+			'ort'  => 'Brühl-Badorf, Vereinsheim des Brühler SK',
+			'web'  => 'https://docs.google.com/document/d/1oZuzfvGMsFrI6cBH9R_oFf7N_WLAg_ubeF7GlKgHODI/edit?tab=t.0', // Ausschreibung, verlinkt auf bsk1920.de
+			'news' => '',
+		),
+		array(
+			'von'  => '2027-02-19',
+			'bis'  => '2027-02-21',
+			'name' => '5. Internationales Brühler Open',
+			'ort'  => 'Brühl, Clemens-August-Schule',
+			'web'  => 'https://www.bsk1920.de/pages/turniere/5-internationales-bruehler-open.php',
+			'news' => '',
+		),
+		array(
 			'von'  => '2027-08-21',                                     // JJJJ-MM-TT
 			'bis'  => '2027-08-28',                                     // bei eintägigen Turnieren wie „von“
 			'name' => 'Internationales Schachfestival Monheim am Rhein',
