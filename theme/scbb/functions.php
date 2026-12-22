@@ -57,6 +57,8 @@ function scbb_icon_mail( $size = 18 ) {
 
 // Textsuche in der Vereinszeitung (REST-Route für /ueber/en-passant/)
 require_once __DIR__ . '/inc/en-passant-suche.php';
+// Kommende Turniere anderer Veranstalter (Shortcode für /turniere/turniere-in-der-region/)
+require_once __DIR__ . '/inc/turniere-region.php';
 
 add_action(
 	'wp_enqueue_scripts',

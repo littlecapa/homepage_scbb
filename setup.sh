@@ -216,6 +216,9 @@ sync_content "$EHRENTAFEL_ID" ehrentafel.html
 # Bezirks- & Verbandsturniere (/turniere/bezirks-und-verbandsturniere/), je Turnier eine Unterseite aus content/bezirksturniere/
 BEZIRK_ID=$(ensure_page bezirks-und-verbandsturniere "Bezirks- & Verbandsturniere" "$TURNIERE_ID" publish)
 sync_content "$BEZIRK_ID" turniere-bezirk.html
+# Turniere in der Region (/turniere/turniere-in-der-region/): Liste aus theme/scbb/inc/turniere-region.php
+REGION_ID=$(ensure_page turniere-in-der-region "Turniere in der Region" "$TURNIERE_ID" publish)
+sync_content "$REGION_ID" turniere-region.html
 # Archive (Vereinsmeisterschaft, Vereinsschnellschachmeisterschaft): je Saison/Jahr content/<ordner>/<slug>.html,
 # Seitentitel aus der Kopfzeile „<!-- Titel: … -->“, Elternseite = Hauptseite des Turniers
 archiv_seiten() {  # archiv_seiten <ordner> <eltern-id>

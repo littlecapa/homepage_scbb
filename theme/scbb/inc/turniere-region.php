@@ -1,0 +1,80 @@
+<?php
+/**
+ * Turniere in der Region (/turniere/turniere-in-der-region/): kommende Turniere anderer Veranstalter.
+ * Einbinden in content/turniere-region.html: <!-- wp:shortcode -->[scbb_turniere_region]<!-- /wp:shortcode -->
+ *
+ * Neues Turnier: unten einen Eintrag ergänzen, dann ./deploy.sh. Die Reihenfolge ist egal (sortiert nach Beginn);
+ * nach dem letzten Turniertag verschwindet ein Eintrag von selbst (Cache: bis zu einer Stunde später).
+ */
+function scbb_turniere_region_daten() {
+	return array(
+		array(
+			'von'  => '2027-08-21',                                     // JJJJ-MM-TT
+			'bis'  => '2027-08-28',                                     // bei eintägigen Turnieren wie „von“
+			'name' => 'Internationales Schachfestival Monheim am Rhein',
+			'ort'  => 'Monheim am Rhein, Kulturraffinerie K714',
+			'web'  => 'https://www.kulturraffinerie.de/de/programm/schach-festival', // Seite des Veranstalters, sonst ''
+			'news' => 'internationales-schachfestival-monheim-2027',   // Slug unserer News, sonst ''
+		),
+	);
+}
+
+/** Zeitraum kurz: 21.08.2027, 21.–28.08.2027, 30.08.–05.09.2027 oder 27.12.2027–02.01.2028. */
+function scbb_turniere_region_zeitraum( $von, $bis ) {
+	$v = explode( '-', $von );
+	$b = explode( '-', $bis );
+	$ende = "$b[2].$b[1].$b[0]";
+	if ( $von === $bis ) {
+		return $ende;
+	}
+	if ( $v[0] !== $b[0] ) {
+		return "$v[2].$v[1].$v[0]–$ende";
+	}
+	return ( $v[1] === $b[1] ? "$v[2]." : "$v[2].$v[1]." ) . "–$ende";
+}
+
+/** Tabelle der Turniere, die am Tag $heute (JJJJ-MM-TT) noch nicht vorbei sind. */
+function scbb_turniere_region_html( $turniere, $heute ) {
+	$turniere = array_filter(
+		$turniere,
+		function ( $t ) use ( $heute ) {
+			return $t['bis'] >= $heute;
+		}
+	);
+	if ( ! $turniere ) {
+		return '<p>Zurzeit sind keine Turniere eingetragen.</p>';
+	}
+	usort(
+		$turniere,
+		function ( $a, $b ) {
+			return strcmp( $a['von'], $b['von'] );
+		}
+	);
+	$html = '<figure class="wp-block-table scbb-tabelle scbb-tabelle--region"><table><thead><tr><th>Datum</th><th>Turnier</th><th>Ort</th><th>Infos</th></tr></thead><tbody>';
+	foreach ( $turniere as $t ) {
+		$links = array();
+		// News nur verlinken, wenn der Beitrag veröffentlicht ist
+		$news = $t['news'] ? get_page_by_path( $t['news'], OBJECT, 'post' ) : null;
+		if ( $news && 'publish' === $news->post_status ) {
+			$links[] = sprintf( '<a href="%s">Unsere News</a>', esc_url( get_permalink( $news ) ) );
+		}
+		if ( $t['web'] ) {
+			$links[] = sprintf( '<a href="%s">Veranstalter</a>', esc_url( $t['web'] ) );
+		}
+		$html .= sprintf(
+			'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+			esc_html( scbb_turniere_region_zeitraum( $t['von'], $t['bis'] ) ),
+			esc_html( $t['name'] ),
+			esc_html( $t['ort'] ),
+			$links ? implode( '<br>', $links ) : '–'
+		);
+	}
+	return $html . '</tbody></table></figure>';
+}
+
+add_shortcode(
+	'scbb_turniere_region',
+	function () {
+		return scbb_turniere_region_html( scbb_turniere_region_daten(), wp_date( 'Y-m-d' ) );
+	}
+);

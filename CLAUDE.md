@@ -52,6 +52,10 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 - Es ist die Bildschirmfassung (PDFKit, Bilder als JPEG optimiert: 32 statt 110 MB, alle 690 Links erhalten).
 - Das Inhaltsverzeichnis in `content/geschichte.html` verlinkt mit `#page=N+2` (Seite N des Archivs = PDF-Seite N+2), Namensindex ab PDF-Seite 45.
 
+## Turniere in der Region (/turniere/turniere-in-der-region/)
+- Liste in `theme/scbb/inc/turniere-region.php` (`scbb_turniere_region_daten()`): Beginn, Ende, Name, Ort, Veranstalter-Link, News-Slug.
+  Vergangene Turniere blendet die Seite selbst aus. Gibt es eine News zum Turnier, deren Slug bei `news` eintragen.
+
 ## Kacheln „Aktuelles“ (Startseite)
 - Lokal gibt es kein PHP: geänderte PHP-Dateien vor dem Deploy per scp in eine Temp-Datei auf dem Server kopieren und dort `php -l` prüfen
   (2026-12-16 legte ein Syntaxfehler in `aktuelles.php` die Website ca. 10 Minuten lahm).
