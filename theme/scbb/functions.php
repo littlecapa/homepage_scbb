@@ -59,6 +59,8 @@ function scbb_icon_mail( $size = 18 ) {
 require_once __DIR__ . '/inc/en-passant-suche.php';
 // Kommende Turniere anderer Veranstalter (Shortcode für /turniere/turniere-in-der-region/)
 require_once __DIR__ . '/inc/turniere-region.php';
+// Seitenbeschreibung für Suchmaschinen (Meta-Description)
+require_once __DIR__ . '/inc/beschreibung.php';
 
 add_action(
 	'wp_enqueue_scripts',
