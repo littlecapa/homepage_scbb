@@ -62,6 +62,17 @@ require_once __DIR__ . '/inc/turniere-region.php';
 // Seitenbeschreibung für Suchmaschinen (Meta-Description)
 require_once __DIR__ . '/inc/beschreibung.php';
 
+// Startseite: Vereinsname im Kopf als H1 (sonst fehlt dort die Hauptüberschrift; alle anderen Seiten haben eine eigene)
+add_filter(
+	'render_block_data',
+	function ( $block ) {
+		if ( 'core/site-title' === $block['blockName'] && 'scbb-header__title' === ( $block['attrs']['className'] ?? '' ) && is_front_page() ) {
+			$block['attrs']['level'] = 1;
+		}
+		return $block;
+	}
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
