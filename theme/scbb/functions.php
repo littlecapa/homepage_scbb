@@ -62,6 +62,16 @@ require_once __DIR__ . '/inc/turniere-region.php';
 // Seitenbeschreibung für Suchmaschinen (Meta-Description)
 require_once __DIR__ . '/inc/beschreibung.php';
 
+// Sitemap ohne Autorenseiten (sonst stehen dort Benutzernamen)
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);
+
 // Startseite: Vereinsname im Kopf als H1 (sonst fehlt dort die Hauptüberschrift; alle anderen Seiten haben eine eigene)
 add_filter(
 	'render_block_data',

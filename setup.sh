@@ -23,8 +23,8 @@ wp option update date_format "j. F Y"
 wp option update time_format "H:i"
 wp option update start_of_week 1
 wp rewrite structure '/%postname%/' --hard
-# Während des Aufbaus für Suchmaschinen gesperrt. Beim Livegang auf 1 setzen.
-wp option update blog_public 0
+# Für Suchmaschinen freigegeben (seit 2026-12-22); damit erzeugt WordPress auch die Sitemap /wp-sitemap.xml.
+wp option update blog_public 1
 # Kommentare und Pingbacks aus (Spam, Moderationsaufwand).
 wp option update default_comment_status closed
 wp option update default_ping_status closed
