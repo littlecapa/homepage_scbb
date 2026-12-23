@@ -2,7 +2,8 @@
 # Einmalige Migration: News „Neu bei uns: Turniere in der Region“ (Kategorie „Turniere“) mit Verweis auf
 # /turniere/turniere-in-der-region/. Löst die News zum Schachfestival Monheim als neueste News ab (Startseite zeigt die drei
 # neuesten); die Monheim-News bleibt bestehen, die Turnierliste verlinkt sie.
-# Foto aus dem Theme (assets/fotos/turniere-vereinsabend.jpg) ist Beitragsbild und steht im Inhalt.
+# Foto (von Roger) in content/news/2026-12-23-turniere-region/ (von deploy.sh nach ~/scbb-content übertragen),
+# zugleich Beitragsbild.
 # Ohne --post_date: Es gilt der Zeitpunkt der Ausführung.
 # Ausführen NACH deploy.sh: ssh <ssh-benutzer>@<ssh-host> 'bash -s' < migrations/028-news-turniere-region.sh
 set -euo pipefail
@@ -10,7 +11,7 @@ set -euo pipefail
 WP_PATH="${WP_PATH:-$HOME/public}"
 wp() { command wp --path="$WP_PATH" "$@"; }
 
-BILD="$WP_PATH/wp-content/themes/scbb/assets/fotos/turniere-vereinsabend.jpg"
+BILD="$HOME/scbb-content/news/2026-12-23-turniere-region/turniersaal.jpg"
 SLUG=neu-turniere-in-der-region
 
 if wp option get scbb_migration_028 >/dev/null 2>&1; then
@@ -25,7 +26,7 @@ fi
 KAT_ID=$(wp term list category --slug=turniere --field=term_id)
 [ -n "$KAT_ID" ] || { echo "Kategorie „Turniere“ fehlt."; exit 1; }
 [ -f "$BILD" ] || { echo "Foto fehlt: $BILD"; exit 1; }
-ALT='Turnierabend im Tenten: zwei Spieler geben sich lächelnd die Hand über dem Brett an Tisch 1, dahinter weitere Partien'
+ALT='Blick von oben in einen vollbesetzten Turniersaal: lange Tischreihen mit Schachbrettern, an denen viele Spieler sitzen'
 
 POST_ID=$(wp post create --post_type=post --post_status=draft \
   --post_name=$SLUG \
@@ -33,7 +34,7 @@ POST_ID=$(wp post create --post_type=post --post_status=draft \
   --post_title="Neu bei uns: Turniere in der Region" --porcelain)
 
 FOTO=$(wp media import "$BILD" --post_id="$POST_ID" --featured_image \
-  --title="Turnierabend im Tenten" --alt="$ALT" --porcelain)
+  --title="Turniersaal" --alt="$ALT" --porcelain)
 URL=$(wp eval "echo wp_get_attachment_image_url($FOTO, 'large');")
 
 INHALT=$(cat <<HTML
