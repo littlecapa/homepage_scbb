@@ -18,6 +18,14 @@ function scbb_turniere_region_daten() {
 			'plakat' => 'weihnachtsferien-cup-2026.jpg',              // optional: Bild in assets/fotos/turniere-region/
 		),
 		array(
+			'von'  => '2027-01-08',
+			'bis'  => '2027-02-26',                                     // letzte Runde, Siegerehrung 27.02.
+			'name' => '41. Lohmarer Schach-Open (7 Runden, freitags 19:30 Uhr)',
+			'ort'  => 'Lohmar, Villa Friedlinde, Bachstr. 12',
+			'web'  => 'https://www.sflohmar.de/2026/10/28/lohmar-open-2027/',
+			'news' => '',
+		),
+		array(
 			'von'  => '2027-01-23',
 			'bis'  => '2027-01-23',
 			'name' => 'Elo-Blitz-Open Brühl',
