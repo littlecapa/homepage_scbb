@@ -9,6 +9,14 @@
 function scbb_turniere_region_daten() {
 	return array(
 		array(
+			'von'  => '2026-12-27',
+			'bis'  => '2026-12-27',
+			'name' => 'Weihnachtsferien-Cup 2026 (Jugend-Schnellschach bis U18)',
+			'ort'  => 'Wermelskirchen, Haus der Begegnung, Schillerstraße 6',
+			'web'  => 'https://schachverein-wermelskirchen.de/jugend-schnellschachturnier/',
+			'news' => '',
+		),
+		array(
 			'von'  => '2027-01-23',
 			'bis'  => '2027-01-23',
 			'name' => 'Elo-Blitz-Open Brühl',
