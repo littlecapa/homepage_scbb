@@ -15,6 +15,7 @@ function scbb_turniere_region_daten() {
 			'ort'  => 'Wermelskirchen, Haus der Begegnung, Schillerstraße 6',
 			'web'  => 'https://schachverein-wermelskirchen.de/jugend-schnellschachturnier/',
 			'news' => '',
+			'plakat' => 'weihnachtsferien-cup-2026.jpg',              // optional: Bild in assets/fotos/turniere-region/
 		),
 		array(
 			'von'  => '2027-01-23',
@@ -84,6 +85,9 @@ function scbb_turniere_region_html( $turniere, $heute ) {
 		}
 		if ( $t['web'] ) {
 			$links[] = sprintf( '<a href="%s">Veranstalter</a>', esc_url( $t['web'] ) );
+		}
+		if ( ! empty( $t['plakat'] ) ) {
+			$links[] = sprintf( '<a href="%s">Plakat</a>', esc_url( get_theme_file_uri( 'assets/fotos/turniere-region/' . $t['plakat'] ) ) );
 		}
 		$html .= sprintf(
 			'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
