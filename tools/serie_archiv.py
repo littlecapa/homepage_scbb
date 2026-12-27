@@ -108,12 +108,14 @@ def schreiben(serie, saison):
     bereinigen(f'theme/scbb/{word}')
     kopf, zeilen = lesen(f'theme/scbb/{word}')
     monate = range(3, len(kopf) - 1)
-    # Spaltenfolge wie in der laufenden Saisonwertung: #, Spieler, Gesamt, Monate, Verein
-    thead = ''.join(f'<th>{k}</th>' for k in ['#', 'Spieler', 'Gesamt'] + [kopf[i].replace(' ', '&nbsp;') for i in monate] + ['Verein'])
+    # #, Spieler, Gesamt, Monate. Der Verein steht unter dem Namen in derselben, feststehenden Zelle (Klasse
+    # scbb-saison--archiv), damit beim seitlichen Wischen beides sichtbar bleibt (Wunsch Roger, 2026-12-27).
+    thead = ''.join(f'<th>{k}</th>' for k in ['#', 'Spieler<br><small>Verein</small>', 'Gesamt'] + [kopf[i].replace(' ', '<br>') for i in monate])
     tbody = []
     for z in zeilen:
-        zellen = [html.escape(z[0][0]), html.escape(z[1][0]), html.escape(z[-1][0])]
-        zellen += [auszeichnen(z[i]) for i in monate] + [html.escape(z[2][0])]
+        name_html = re.sub(r',(?=\S)', ',<wbr>', html.escape(z[1][0]))  # auf dem Handy nach dem Komma umbrechen
+        zellen = [html.escape(z[0][0]), f'{name_html}<br><small>{html.escape(z[2][0])}</small>', html.escape(z[-1][0])]
+        zellen += [auszeichnen(z[i]) for i in monate]
         tbody.append('<tr>' + ''.join(f'<td>{c}</td>' for c in zellen) + '</tr>')
         soll = sum(sorted((int(z[i][0]) for i in monate if z[i][0]), reverse=True)[:BESTE])
         if soll != int(z[-1][0]):
@@ -130,8 +132,8 @@ def schreiben(serie, saison):
 <h2 class="wp-block-heading">Saisonwertung {jahre}</h2>
 <!-- /wp:heading -->
 
-<!-- wp:table {{"hasFixedLayout":false,"className":"scbb-tabelle scbb-kreuz scbb-saison"}} -->
-<figure class="wp-block-table scbb-tabelle scbb-kreuz scbb-saison"><table><thead><tr>{thead}</tr></thead><tbody>{"".join(tbody)}</tbody></table><figcaption class="wp-element-caption">{legende}</figcaption></figure>
+<!-- wp:table {{"hasFixedLayout":false,"className":"scbb-tabelle scbb-kreuz scbb-saison scbb-saison--archiv"}} -->
+<figure class="wp-block-table scbb-tabelle scbb-kreuz scbb-saison scbb-saison--archiv"><table><thead><tr>{thead}</tr></thead><tbody>{"".join(tbody)}</tbody></table><figcaption class="wp-element-caption">{legende}</figcaption></figure>
 <!-- /wp:table -->
 
 <!-- wp:paragraph -->
