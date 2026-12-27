@@ -15,6 +15,10 @@ Vor dem Lesen entfernt das Skript Autor, letzten Bearbeiter, Firma und Manager a
 (Repo und Download sind öffentlich). Findet es weitere Stellen mit möglichen Personendaten (Kommentare, Änderungsverfolgung,
 eigene Eigenschaften, Pfad einer Dokumentvorlage), bricht es ab: dann in Word bereinigen und neu ablegen.
 
+Zusätze von scbb.de (Statistik, Monatstabellen) stehen in der HTML-Datei zwischen „<!-- Zusatz oben: Anfang … -->“ bzw.
+„<!-- Zusatz unten: Anfang … -->“ und „<!-- Zusatz …: Ende -->“. Das Skript lässt sie unverändert stehen; sie werden direkt in der
+HTML-Datei gepflegt.
+
 Aufbau der Tabelle: # | Spieler | Verein | Monate („Aug|25“ …) | Ges. Auszeichnung in den Monaten: fett, durchgestrichen.
 """
 import html
@@ -101,6 +105,17 @@ def auszeichnen(z):
     return f'<s>{text}</s>' if strich and text else text
 
 
+def zusatz(seite, ort):
+    """Vorhandenen Zusatz („oben“ oder „unten“) samt Marken aus der bisherigen Seite übernehmen, sonst leer"""
+    if not os.path.exists(seite):
+        return ''
+    text = open(seite, encoding='utf-8').read()
+    fund = re.search(rf'<!-- Zusatz {ort}: Anfang.*?<!-- Zusatz {ort}: Ende -->\n\n', text, re.S)
+    if not fund and f'Zusatz {ort}:' in text:
+        sys.exit(f'{seite}: Marken von „Zusatz {ort}“ unvollständig')
+    return fund.group(0) if fund else ''
+
+
 def schreiben(serie, saison):
     ordner, praefix, name, zurueck = SERIEN[serie]
     slug = f'{praefix}-{saison}'
@@ -124,12 +139,13 @@ def schreiben(serie, saison):
     gestrichen = any(z[i][2] for z in zeilen for i in monate)
     legende = 'Fett: 40 Punkte.' + (' Durchgestrichen: Streichergebnis.' if gestrichen else '')
     seite = f'content/{ordner}/{slug}.html'
+    oben, unten = zusatz(seite, 'oben'), zusatz(seite, 'unten')  # vor dem Öffnen zum Schreiben lesen
     open(seite, 'w', encoding='utf-8').write(f'''<!-- Quelle: github.com/littlecapa/homepage_scbb/{seite} – Änderungen bitte dort, deploy.sh überträgt sie. -->
 <!-- Titel: {name} {jahre} -->
-<!-- Grundlage: theme/scbb/{word}, erzeugt mit tools/serie_archiv.py (Korrekturen dort, nicht hier). -->
+<!-- Grundlage: theme/scbb/{word}, erzeugt mit tools/serie_archiv.py (Korrekturen dort, nicht hier; Ausnahme: Zusätze). -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Saisonwertung {jahre}</h2>
+{oben}<!-- wp:heading {{"anchor":"Stand"}} -->
+<h2 class="wp-block-heading" id="Stand">Saisonwertung {jahre}</h2>
 <!-- /wp:heading -->
 
 <!-- wp:table {{"hasFixedLayout":false,"className":"scbb-tabelle scbb-kreuz scbb-saison scbb-saison--archiv"}} -->
@@ -140,7 +156,7 @@ def schreiben(serie, saison):
 <p><a href="/wp-content/themes/scbb/{word}" download>Tabelle als Word-Datei herunterladen</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {{"className":"scbb-zurueck"}} -->
+{unten}<!-- wp:paragraph {{"className":"scbb-zurueck"}} -->
 <p class="scbb-zurueck"><a href="/turniere/{ordner}/">{zurueck}</a></p>
 <!-- /wp:paragraph -->
 ''')

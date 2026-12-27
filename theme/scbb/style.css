@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.45
+Version: 0.9.46
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -1334,6 +1334,14 @@ b {
 	.scbb-kreuz--wertung :is(th, td):nth-child(3) { position: static; }
 	.scbb-kreuz--wertung :is(th, td):nth-child(4) { left: 9.6rem; width: 3.4rem; min-width: 3.4rem; max-width: 3.4rem; padding-inline: 3px; }
 	.scbb-kreuz--wertung :is(th, td):nth-child(5) { left: 13rem; width: 3.1rem; min-width: 3.1rem; max-width: 3.1rem; padding-inline: 3px; }
+}
+/* Archivseiten der Serien: lange Namen umbrechen statt abschneiden */
+.scbb-kreuz--archiv :is(th, td):nth-child(2) { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+@media (max-width: 600px) {
+	.wp-block-details:has(> .scbb-kreuz--archiv) { padding-inline: 8px; }
+	/* Handy: nur Nr. und Name bleiben stehen, damit neben ihnen mehrere Runden Platz haben */
+	.scbb-kreuz--archiv.scbb-kreuz--wertung :is(th, td):is(:nth-child(4), :nth-child(5)) { position: static; box-shadow: none; }
+	.scbb-kreuz--archiv :is(th, td):nth-child(2) { box-shadow: inset -1px 0 0 #b9c6e6, 4px 0 6px -4px rgba(0, 0, 0, 0.25); }
 }
 /* Saisonwertung der Turnierserien: Gesamt fett, Monate als Links zur Kreuztabelle, Verein linksbündig */
 .scbb-saison td:nth-child(3) { font-weight: 700; }
