@@ -6,7 +6,8 @@ Aufruf: python3 tools/saisonwertung.py blitz|schnellschach
 Liest alle Monatsseiten (content/blitzturniere/blitzturnier-JJJJ-MM.html bzw. content/schnellschachturniere/…),
 vergibt Punkte nach der Ausschreibung und schreibt den Ergebnis-Kasten (Links auf die Monate) und die Tabelle
 „Saisonwertung“ in die Seite der Serie (content/turniere-blitz.html bzw. turniere-schnellschach.html), zwischen
-die Karten „Wann?/Wo?“ und den Zurück-Link.
+die Karten „Wann?/Wo?“ und den Zurück-Link. Abgeschlossene Serien (Seiten <praefix>serie-JJJJ-JJ.html, erzeugt mit
+tools/serie_archiv.py) stehen im selben Kasten in der Zeile „Archiv“.
 
 Ausschreibung 2026/27 (scbb.de):
 - Die 16 Besten eines Turniers erhalten 40, 35, 30, 26 Punkte, danach je 2 weniger (Platz 16: 2 Punkte).
@@ -99,13 +100,19 @@ def schreiben(serie):
     monate = berechnen(serie)
     zeilen, figur = tabelle(serie, monate, vereine)
     links = ' · '.join(f'<a href="/turniere/{ordner}/{slug}/">{MONATE[mon - 1]} {jahr}</a>' for jahr, mon, slug, _ in reversed(monate))
+    serien = sorted((os.path.basename(d)[:-5] for d in glob.glob(f'content/{ordner}/{praefix}serie-*.html')), reverse=True)
+    archiv = ' · '.join(f'<a href="/turniere/{ordner}/{s}/">{s[-7:].replace("-", "/")}</a>' for s in serien)
+    archiv = f'''
+<!-- wp:paragraph -->
+<p><strong>Archiv:</strong> {archiv}</p>
+<!-- /wp:paragraph -->''' if serien else ''
     erste, letzte = monate[0], monate[-1]
     saison = f'{erste[0]}/{(erste[0] + 1) % 100:02d}' if erste[1] >= 7 else f'{erste[0] - 1}/{erste[0] % 100:02d}'
     block = f'''<!-- wp:group {{"className":"scbb-hinweis scbb-archiv","layout":{{"type":"default"}}}} -->
 <div class="wp-block-group scbb-hinweis scbb-archiv">
 <!-- wp:paragraph -->
 <p><strong>Ergebnisse:</strong> {links}</p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph -->{archiv}
 </div>
 <!-- /wp:group -->
 
