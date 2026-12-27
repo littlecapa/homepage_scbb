@@ -2,7 +2,7 @@
 Theme Name: SC Bonn Beuel
 Description: Child-Theme von Twenty Twenty-Five für den Schachclub Bonn Beuel. Quelle: github.com/littlecapa/homepage_scbb
 Template: twentytwentyfive
-Version: 0.9.44
+Version: 0.9.45
 Requires at least: 6.7
 Text Domain: scbb
 */
@@ -1003,6 +1003,24 @@ a.scbb-pfeil:hover {
 		overflow-wrap: anywhere;
 		line-height: 1.25;
 	}
+}
+/* Pokalpaarungen (Nr., Name, DWZ, Name, DWZ, Ergebnis): gleiche Spalten in allen Runden, passt aufs Handy */
+.scbb-tabelle--ko table {
+	table-layout: fixed;
+}
+.scbb-tabelle--ko :is(td, th):nth-child(4) {
+	text-align: left;
+}
+.scbb-tabelle--ko :is(td, th):nth-child(1) { width: 4rem; }
+.scbb-tabelle--ko :is(td, th):is(:nth-child(3), :nth-child(5)) { width: 3.5rem; }
+.scbb-tabelle--ko :is(td, th):nth-child(6) { width: 6rem; }
+@media (max-width: 600px) {
+	.scbb-tabelle--ko { font-size: 0.75rem; }
+	.scbb-tabelle--ko :is(td, th) { padding-inline: 2px; }
+	.scbb-tabelle--ko :is(td, th):is(:nth-child(2), :nth-child(4)) { white-space: normal; line-height: 1.25; }
+	.scbb-tabelle--ko :is(td, th):nth-child(1) { width: 2.3rem; }
+	.scbb-tabelle--ko :is(td, th):is(:nth-child(3), :nth-child(5)) { width: 1.9rem; }
+	.scbb-tabelle--ko :is(td, th):nth-child(6) { width: 3.4rem; }
 }
 .scbb-archivtitel {
 	font-size: 1.15rem !important;

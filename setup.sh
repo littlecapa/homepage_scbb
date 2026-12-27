@@ -219,7 +219,7 @@ sync_content "$BEZIRK_ID" turniere-bezirk.html
 # Turniere in der Region (/turniere/turniere-in-der-region/): Liste aus theme/scbb/inc/turniere-region.php
 REGION_ID=$(ensure_page turniere-in-der-region "Turniere in der Region" "$TURNIERE_ID" publish)
 sync_content "$REGION_ID" turniere-region.html
-# Archive (Vereinsmeisterschaft, Vereinsschnellschachmeisterschaft, Bayernpokal): je Saison/Jahr content/<ordner>/<slug>.html,
+# Archive (Vereinsmeisterschaft, Vereinsschnellschachmeisterschaft, Vereinspokal, Bayernpokal): je Saison/Jahr content/<ordner>/<slug>.html,
 # Seitentitel aus der Kopfzeile „<!-- Titel: … -->“, Elternseite = Hauptseite des Turniers
 archiv_seiten() {  # archiv_seiten <ordner> <eltern-id>
   local f slug titel a_id
@@ -233,6 +233,7 @@ archiv_seiten() {  # archiv_seiten <ordner> <eltern-id>
 }
 archiv_seiten vereinsmeisterschaft "$VM_ID"
 archiv_seiten vereinsschnellschachmeisterschaft "$VSSM_ID"
+archiv_seiten vereinspokal "$VPOKAL_ID"
 archiv_seiten bayernpokal "$BPOKAL_ID"
 # Monatsturniere: je Monat content/blitzturniere/blitzturnier-JJJJ-MM.html usw. (erzeugt mit tools/swiss_kreuz.py)
 archiv_seiten blitzturniere "$BLITZ_ID"
