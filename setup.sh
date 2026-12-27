@@ -242,6 +242,8 @@ sync_content "$MANNSCHAFTEN_ID" mannschaften.html
 for n in 1 2 3 4 5; do
   M_ID=$(ensure_page "$n-mannschaft" "$n. Mannschaft" "$MANNSCHAFTEN_ID" publish)
   sync_content "$M_ID" "mannschaften-$n.html"
+  # Archiv der Saisons: content/mannschaften/<n>/<slug>.html (Slugs wie auf scbb.de)
+  archiv_seiten "mannschaften/$n" "$M_ID"
 done
 U16_ID=$(ensure_page u16 "U16" "$MANNSCHAFTEN_ID" publish)
 U20_ID=$(ensure_page u20 "U20" "$MANNSCHAFTEN_ID" publish)
