@@ -210,6 +210,9 @@ SCHAENZCHEN_ID=$(ensure_page schaenzchen-turnier "Schänzchen-Turnier" "$TURNIER
 sync_content "$VPOKAL_ID" turniere-vereinspokal.html
 sync_content "$BPOKAL_ID" turniere-bayernpokal.html
 sync_content "$SCHAENZCHEN_ID" turniere-schaenzchen.html
+# Sommerturnier (/turniere/sommerturnier/): vergangenes Turnier, nur Archiv 2015 bis 2018 von scbb.de
+SOMMER_ID=$(ensure_page sommerturnier "Sommerturnier" "$TURNIERE_ID" publish)
+sync_content "$SOMMER_ID" turniere-sommerturnier.html
 # Ehrentafel (/turniere/ehrentafel/): Sieger aller Vereinsturniere je Jahr, verlinkt von Turniere und Über uns
 EHRENTAFEL_ID=$(ensure_page ehrentafel "Ehrentafel" "$TURNIERE_ID" publish)
 sync_content "$EHRENTAFEL_ID" ehrentafel.html
@@ -239,6 +242,9 @@ archiv_seiten bayernpokal "$BPOKAL_ID"
 archiv_seiten blitzturniere "$BLITZ_ID"
 archiv_seiten schnellschachturniere "$SCHNELL_ID"
 archiv_seiten bezirksturniere "$BEZIRK_ID"
+archiv_seiten sommerturnier "$SOMMER_ID"
+archiv_seiten schaenzchen "$SCHAENZCHEN_ID"
+archiv_seiten online "$ONLINE_ID"
 sync_content "$MANNSCHAFTEN_ID" mannschaften.html
 # Unterseiten Mannschaften: /mannschaften/1-mannschaft/ … /5-mannschaft/ (Slugs wie auf scbb.de), /u16/, /u20/
 for n in 1 2 3 4 5; do
