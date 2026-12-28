@@ -104,7 +104,7 @@ add_action(
 			wp_enqueue_script( 'scbb-en-passant', get_theme_file_uri( 'assets/js/en-passant.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );
 			wp_add_inline_script( 'scbb-en-passant', 'window.scbbEnPassant = ' . wp_json_encode( array( 'api' => rest_url( 'scbb/v1/en-passant' ) ) ) . ';', 'before' );
 		}
-		// Vereinsgeschichte (Rahmen .scbb-hist, /geschichte/ und /geschichte/schlegel/): Stile, Karte, Partie, Lebenslinie
+		// Vereinsgeschichte (Rahmen .scbb-hist, /geschichte/ und Unterseiten): Stile, Karte, Partie, Lebenslinie
 		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'scbb-hist' ) ) {
 			wp_enqueue_style( 'scbb-geschichte', get_theme_file_uri( 'assets/css/geschichte.css' ), array( 'scbb' ), wp_get_theme()->get( 'Version' ) );
 			wp_enqueue_script( 'scbb-geschichte', get_theme_file_uri( 'assets/js/geschichte.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer' ) );

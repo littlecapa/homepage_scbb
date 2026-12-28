@@ -197,3 +197,19 @@
 .scbb-hist--geschichte .presse-archiv summary { cursor: pointer; font-weight: 600; color: var(--river); }
 .scbb-hist--geschichte .presse-archiv ol { margin: 10px 0 0; padding-left: 2.4em; font: 15px/1.5 var(--schrift); }
 .scbb-hist--geschichte .presse-archiv li { margin-bottom: 3px; }
+
+/* ---------- Seite Fundstücke aus der Bundesligazeit ---------- */
+.scbb-hist--fundstuecke .top { border-bottom: 1px solid var(--line); }
+.scbb-hist--fundstuecke .back { font: 500 14px var(--schrift); text-decoration: none; display: inline-block; margin-bottom: 18px; }
+.scbb-hist--fundstuecke .lede { font-size: 19px; color: var(--mute); max-width: 660px; margin: 0; }
+/* Einträge bewusst außerhalb von .scbb-hist: dessen min-width:0 zerschiebt das Brett von RPB Chessboard */
+.scbb-fund { --schrift: "Fira Sans",sans-serif; --mute: #5b6672; --line: #dde3e9; color: #18212b; font: 17px/1.6 var(--schrift); padding: clamp(24px,3vw,40px) 0; margin-top: 0; }
+.scbb-fund + .scbb-fund { border-top: 1px solid var(--line); }
+.scbb-fund h2 { font: 800 clamp(24px,3vw,32px)/1.1 var(--schrift); margin: 0 0 14px; }
+.scbb-fund a { color: #2f6fa3; }
+.scbb-fund > p { max-width: 720px; margin: 0 0 14px; }
+.scbb-fund > .quelle, .scbb-fund > .note { font-size: 15px; color: var(--mute); }
+.scbb-fund .rpbchessboard-chessgame { margin: 22px 0 14px; }
+.scbb-fund figure { max-width: 460px; margin: 22px 0 18px; }
+.scbb-fund figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.scbb-fund figcaption { font: 14px/1.45 var(--schrift); color: var(--mute); margin-top: 6px; }
