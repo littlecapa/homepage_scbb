@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Einmalige Migration: News „Regelkunde: Wie reklamiert man eine dreifache Stellungswiederholung richtig?“ (Kategorie „Allgemein“)
 # mit Link auf den Artikel bei ChessBase. Einleitung von Roger (31.12.2026); die Regeln sind in eigenen Worten
-# zusammengefasst, nicht aus dem Artikel übernommen (keine fremden Texte, siehe CLAUDE.md). Kein Foto.
+# zusammengefasst, nicht aus dem Artikel übernommen (keine fremden Texte, siehe CLAUDE.md).
+# Illustration (Wunsch Roger, von Claude gezeichnet, Vorlage gelbe-karte.svg) in content/news/2026-12-31-regelkunde/
+# (von deploy.sh nach ~/scbb-content übertragen), zugleich Beitragsbild.
 # Ohne --post_date: Es gilt der Zeitpunkt der Ausführung.
-# Ausführen: ssh <ssh-benutzer>@<ssh-host> 'bash -s' < migrations/032-news-regelkunde-stellungswiederholung.sh
+# Ausführen NACH deploy.sh: ssh <ssh-benutzer>@<ssh-host> 'bash -s' < migrations/032-news-regelkunde-stellungswiederholung.sh
 set -euo pipefail
 
 WP_PATH="${WP_PATH:-$HOME/public}"
 wp() { command wp --path="$WP_PATH" "$@"; }
 
+BILD="$HOME/scbb-content/news/2026-12-31-regelkunde/gelbe-karte.png"
 SLUG=regelkunde-dreifache-stellungswiederholung
 
 if wp option get scbb_migration_032 >/dev/null 2>&1; then
@@ -22,8 +25,19 @@ fi
 
 KAT_ID=$(wp term list category --slug=allgemein --field=term_id)
 [ -n "$KAT_ID" ] || { echo "Kategorie „Allgemein“ fehlt."; exit 1; }
+[ -f "$BILD" ] || { echo "Bild fehlt: $BILD"; exit 1; }
+ALT='Zeichnung: Ein Fußballschiedsrichter zeigt einem erschrockenen Schachspieler am Brett die gelbe Karte'
 
-INHALT=$(cat <<'HTML'
+POST_ID=$(wp post create --post_type=post --post_status=draft \
+  --post_name=$SLUG \
+  --post_category="$KAT_ID" \
+  --post_title="Regelkunde: Wie reklamiert man eine dreifache Stellungswiederholung richtig?" --porcelain)
+
+BILD_ID=$(wp media import "$BILD" --post_id="$POST_ID" --featured_image \
+  --title="Gelbe Karte am Schachbrett" --alt="$ALT" --caption="Illustration: mit KI erstellt" --porcelain)
+URL=$(wp eval "echo wp_get_attachment_image_url($BILD_ID, 'large');")
+
+INHALT=$(cat <<HTML
 <!-- wp:paragraph -->
 <p>Auch Topspieler sind hier anscheinend nicht immer regelfest. Sowohl bei der klassischen WM in Genf als auch bei der Blitz-WM in Istanbul gab es dazu Kontroversen.</p>
 <!-- /wp:paragraph -->
@@ -31,6 +45,10 @@ INHALT=$(cat <<'HTML'
 <!-- wp:paragraph -->
 <p>Für ChessBase war das der Anlass, das Thema noch einmal genauer zu betrachten: <a href="https://de.chessbase.com/post/regelkunde-schachregeln-verstehen-richtig-anwenden-und-typische-fehler-vermeiden-folge-1">Regelkunde, Folge 1</a>.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:image {"id":$BILD_ID,"sizeSlug":"large","linkDestination":"none","className":"scbb-foto"} -->
+<figure class="wp-block-image size-large scbb-foto"><img src="$URL" alt="$ALT" class="wp-image-$BILD_ID"/><figcaption class="wp-element-caption">Illustration: mit KI erstellt</figcaption></figure>
+<!-- /wp:image -->
 
 <!-- wp:paragraph -->
 <p>Für alle, die nicht den ganzen Artikel lesen wollen, hier die Zusammenfassung. Remis reklamieren könnt ihr nur, wenn ihr selbst am Zug seid. Dann gibt es zwei Fälle:</p>
@@ -55,12 +73,8 @@ INHALT=$(cat <<'HTML'
 <!-- /wp:paragraph -->
 HTML
 )
-POST_ID=$(wp post create --post_type=post --post_status=publish \
-  --post_name=$SLUG \
-  --post_category="$KAT_ID" \
-  --post_title="Regelkunde: Wie reklamiert man eine dreifache Stellungswiederholung richtig?" \
-  --post_content="$INHALT" \
-  --post_excerpt="Auch Topspieler sind hier anscheinend nicht immer regelfest. Das Wichtigste: reklamieren, bevor ihr zieht." --porcelain)
+wp post update "$POST_ID" --post_status=publish --post_content="$(printf '%s' "$INHALT")" \
+  --post_excerpt="Auch Topspieler sind hier anscheinend nicht immer regelfest. Das Wichtigste: reklamieren, bevor ihr zieht."
 
 wp option add scbb_migration_032 "$(date +%Y-%m-%d)" --autoload=no
-echo "Fertig: Beitrag $POST_ID (Kategorie $KAT_ID)."
+echo "Fertig: Beitrag $POST_ID (Kategorie $KAT_ID), Bild $BILD_ID."
