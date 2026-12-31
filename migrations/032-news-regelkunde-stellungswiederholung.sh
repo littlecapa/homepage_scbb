@@ -65,6 +65,14 @@ INHALT=$(cat <<HTML
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
+<p><strong>Blitz- und Schnellschach:</strong> Hier wird natürlich nicht mitgeschrieben. Haltet im zweiten Fall die Uhr an, holt den Schiedsrichter und nennt ihm den Zug, sobald er am Brett ist. Auch hier gilt: den Zug noch nicht ausführen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ohne Mitschrift ist der Nachweis bei unseren Turnieren möglicherweise etwas schwerer. Daher bleibt der Schiedsrichter oder eine von ihm bestimmte Person am Brett, um den weiteren Partieverlauf zu kontrollieren.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
 <p>Der typische Fehler: erst ziehen, dann reklamieren. Dann ist der Gegner am Zug, und euer Anspruch ist erst einmal weg.</p>
 <!-- /wp:paragraph -->
 
