@@ -73,7 +73,7 @@ INHALT=$(cat <<HTML
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Der typische Fehler: erst ziehen, dann reklamieren. Dann ist der Gegner am Zug, und euer Anspruch ist erst einmal weg.</p>
+<p>Der typische Fehler: erst ziehen, dann reklamieren. Dann ist der Gegner am Zug, euer Anspruch ist erst einmal weg, und der Schiedsrichter kann eine Verwarnung oder Strafe (z. B. eine Zeitgutschrift für den Gegner) aussprechen.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

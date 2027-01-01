@@ -56,6 +56,9 @@ ssh "$SCBB_SSH" 'bash -s' < migrations/NNN-….sh   # Migrationen einzeln, je ge
 - Liste in `theme/scbb/inc/turniere-region.php` (`scbb_turniere_region_daten()`): Beginn, Ende, Name, Ort, Veranstalter-Link, News-Slug.
   Vergangene Turniere blendet die Seite selbst aus. Gibt es eine News zum Turnier, deren Slug bei `news` eintragen.
 
+## Regelkunde (/turniere/regelkunde/)
+- Die Seite listet alle News mit dem Schlagwort „Regelkunde“. Neue Regelkunde-News damit anlegen: `wp post create … --tags_input=Regelkunde`.
+
 ## Kacheln „Aktuelles“ (Startseite)
 - Lokal gibt es kein PHP: geänderte PHP-Dateien vor dem Deploy per scp in eine Temp-Datei auf dem Server kopieren und dort `php -l` prüfen
   (2026-12-16 legte ein Syntaxfehler in `aktuelles.php` die Website ca. 10 Minuten lahm).

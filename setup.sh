@@ -225,6 +225,9 @@ sync_content "$BEZIRK_ID" turniere-bezirk.html
 # Turniere in der Region (/turniere/turniere-in-der-region/): Liste aus theme/scbb/inc/turniere-region.php
 REGION_ID=$(ensure_page turniere-in-der-region "Turniere in der Region" "$TURNIERE_ID" publish)
 sync_content "$REGION_ID" turniere-region.html
+# Regelkunde (/turniere/regelkunde/): alle News mit dem Schlagwort „Regelkunde“ (Migration 034)
+REGEL_ID=$(ensure_page regelkunde "Regelkunde" "$TURNIERE_ID" publish)
+sync_content "$REGEL_ID" turniere-regelkunde.html
 # Archive (Vereinsmeisterschaft, Vereinsschnellschachmeisterschaft, Vereinspokal, Bayernpokal): je Saison/Jahr content/<ordner>/<slug>.html,
 # Seitentitel aus der Kopfzeile „<!-- Titel: … -->“, Elternseite = Hauptseite des Turniers
 archiv_seiten() {  # archiv_seiten <ordner> <eltern-id>
