@@ -79,6 +79,10 @@ INHALT=$(cat <<HTML
 <!-- wp:paragraph -->
 <p>Auf die Zugfolge kommt es übrigens nicht an. Es zählt nur, dass dreimal dieselbe Stellung entsteht: gleiche Figuren auf gleichen Feldern, derselbe Spieler am Zug und dieselben Zugmöglichkeiten, auch bei Rochade und En passant.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"scbb-pfeil"} -->
+<p class="scbb-pfeil"><a href="/turniere/regelkunde/">Mehr zur Regelkunde</a></p>
+<!-- /wp:paragraph -->
 HTML
 )
 wp post update "$POST_ID" --post_status=publish --post_content="$(printf '%s' "$INHALT")" \
