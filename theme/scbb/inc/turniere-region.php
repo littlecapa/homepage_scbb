@@ -1,10 +1,13 @@
 <?php
 /**
- * Turniere in der Region (/turniere/turniere-in-der-region/): kommende Turniere anderer Veranstalter.
- * Einbinden in content/turniere-region.html: <!-- wp:shortcode -->[scbb_turniere_region]<!-- /wp:shortcode -->
+ * Turniere in der Region (/turniere/turniere-in-der-region/): kommende Turniere anderer Veranstalter,
+ * vergangene im Archiv (/turniere/turniere-in-der-region/archiv-turniere-region/).
+ * Einbinden: [scbb_turniere_region] in content/turniere-region.html, [scbb_turniere_region archiv="1"] in
+ * content/turniere-region-archiv.html.
  *
  * Neues Turnier: unten einen Eintrag ergänzen, dann ./deploy.sh. Die Reihenfolge ist egal (sortiert nach Beginn);
- * nach dem letzten Turniertag verschwindet ein Eintrag von selbst (Cache: bis zu einer Stunde später).
+ * nach dem letzten Turniertag wandert ein Eintrag von selbst ins Archiv (Cache: bis zu einer Stunde später).
+ * Vergangene Turniere deshalb nicht löschen.
  */
 function scbb_turniere_region_daten() {
 	return array(
@@ -23,6 +26,14 @@ function scbb_turniere_region_daten() {
 			'name' => '41. Lohmarer Schach-Open (7 Runden, freitags 19:30 Uhr)',
 			'ort'  => 'Lohmar, Villa Friedlinde, Bachstr. 12',
 			'web'  => 'https://www.sflohmar.de/2026/10/28/lohmar-open-2027/',
+			'news' => '',
+		),
+		array(
+			'von'  => '2027-01-22',
+			'bis'  => '2027-03-12',                                     // letzte Runde, Siegerehrung und Blitzturnier 19.03.
+			'name' => '28. Offene Linksrheinische Meisterschaft (OLM, 7 Runden, freitags 20:00 Uhr)',
+			'ort'  => 'Swisttal-Heimerzheim, Altes Kloster, Kölner Str. 23',
+			'web'  => 'https://www.schach-heimerzheim.de/OLM-2027/',
 			'news' => '',
 		),
 		array(
@@ -66,21 +77,21 @@ function scbb_turniere_region_zeitraum( $von, $bis ) {
 	return ( $v[1] === $b[1] ? "$v[2]." : "$v[2].$v[1]." ) . "–$ende";
 }
 
-/** Tabelle der Turniere, die am Tag $heute (JJJJ-MM-TT) noch nicht vorbei sind. */
-function scbb_turniere_region_html( $turniere, $heute ) {
+/** Tabelle der Turniere, die am Tag $heute (JJJJ-MM-TT) noch nicht vorbei sind; mit $archiv die vergangenen, neueste zuerst. */
+function scbb_turniere_region_html( $turniere, $heute, $archiv = false ) {
 	$turniere = array_filter(
 		$turniere,
-		function ( $t ) use ( $heute ) {
-			return $t['bis'] >= $heute;
+		function ( $t ) use ( $heute, $archiv ) {
+			return $archiv ? $t['bis'] < $heute : $t['bis'] >= $heute;
 		}
 	);
 	if ( ! $turniere ) {
-		return '<p>Zurzeit sind keine Turniere eingetragen.</p>';
+		return $archiv ? '<p>Noch keine vergangenen Turniere.</p>' : '<p>Zurzeit sind keine Turniere eingetragen.</p>';
 	}
 	usort(
 		$turniere,
-		function ( $a, $b ) {
-			return strcmp( $a['von'], $b['von'] );
+		function ( $a, $b ) use ( $archiv ) {
+			return $archiv ? strcmp( $b['von'], $a['von'] ) : strcmp( $a['von'], $b['von'] );
 		}
 	);
 	$html = '<figure class="wp-block-table scbb-tabelle scbb-tabelle--region"><table><thead><tr><th>Datum</th><th>Turnier</th><th>Ort</th><th>Infos</th></tr></thead><tbody>';
@@ -110,7 +121,8 @@ function scbb_turniere_region_html( $turniere, $heute ) {
 
 add_shortcode(
 	'scbb_turniere_region',
-	function () {
-		return scbb_turniere_region_html( scbb_turniere_region_daten(), wp_date( 'Y-m-d' ) );
+	function ( $atts ) {
+		$atts = shortcode_atts( array( 'archiv' => '' ), $atts );
+		return scbb_turniere_region_html( scbb_turniere_region_daten(), wp_date( 'Y-m-d' ), (bool) $atts['archiv'] );
 	}
 );
