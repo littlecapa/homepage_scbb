@@ -27,6 +27,10 @@ $scbb_turniere = array(
 );
 // Dienstage ohne Vereinsabend (Ferien, Feiertage): werden bei „Nächster Termin“ übersprungen. Format JJJJ-MM-TT.
 $scbb_ausfall = array( '2026-12-22', '2026-12-29' );
+// Abende mit anderem Programm als nach der Regel oben (z. B. Turnier fällt aus): Datum => Eintrag wie in $scbb_turniere, null = kein Turnier.
+$scbb_ausnahmen = array(
+	'2027-01-12' => array( 'de' => 'Vereinsmeisterschaft', 'en' => 'Club championship', 'ziel' => '/turniere/vereinsmeisterschaft/' ), // statt Schnellschach
+);
 // Feste Texte
 $scbb_t = array(
 	'de' => array(
@@ -61,7 +65,9 @@ while ( in_array( $scbb_next->format( 'Y-m-d' ), $scbb_ausfall, true ) ) {
 	$scbb_next = $scbb_next->modify( '+7 days' );
 }
 $scbb_nth       = intdiv( (int) $scbb_next->format( 'j' ) - 1, 7 ) + 1;
-$scbb_extra     = $scbb_turniere[ $scbb_nth ] ?? null;
+$scbb_extra     = array_key_exists( $scbb_next->format( 'Y-m-d' ), $scbb_ausnahmen )
+	? $scbb_ausnahmen[ $scbb_next->format( 'Y-m-d' ) ]
+	: ( $scbb_turniere[ $scbb_nth ] ?? null );
 $scbb_ist_heute = $scbb_next->format( 'Y-m-d' ) === $scbb_heute->format( 'Y-m-d' );
 $scbb_datum     = array(
 	'de' => $scbb_ist_heute ? $scbb_t['de']['heute'] : wp_date( 'l, j. F', $scbb_next->getTimestamp() ),
